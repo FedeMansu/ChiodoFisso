@@ -1,0 +1,36 @@
+# dipendenze
+node_modules/
+.pnp
+.pnp.js
+
+# build di Next.js
+.next/
+out/
+build/
+
+# variabili d'ambiente (contengono DATABASE_URL e segreti)
+.env
+.env.local
+.env.*.local
+
+# log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# test
+coverage/
+
+# Vercel
+.vercel
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# sistema operativo ed editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
