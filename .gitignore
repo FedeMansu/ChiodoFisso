@@ -34,3 +34,5 @@ next-env.d.ts
 Thumbs.db
 .vscode/
 .idea/
+# database locale di sviluppo (npm run db)
+.pglite/

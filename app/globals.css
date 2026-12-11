@@ -1,26 +1,331 @@
 @import "tailwindcss";
 
+/*
+ * Chiodo Fisso — "La parete"
+ * The page is a bouldering wall: plywood-grey panels with a grid of bolt holes,
+ * content on signs bolted to it, and an orange route the goat climbs down.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --wall: #e6e1d9;
+  --wall-shade: #d6cfc4;
+  --ink: #16161a;
+  --paper: #fffdf8;
+  --orange: #ff5b1f;
+  --sun: #ffc53d;
+  --teal: #12b5a6;
+  --pink: #ff5c9a;
+  --violet: #7b61ff;
+  --green: #3dbe6b;
+  --muted: #5f5952;
+  --line: #d6cfc4;
+  --bolt: #a79f93;
+  color-scheme: light;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-wall-shade: var(--wall-shade);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-orange: var(--orange);
+  --color-sun: var(--sun);
+  --color-teal: var(--teal);
+  --color-pink: var(--pink);
+  --color-violet: var(--violet);
+  --color-green: var(--green);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  /* Keep anchored sections clear of the fixed navbar */
+  scroll-padding-top: 5rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  /* The wall: bolt holes every 36px and faint panel seams */
+  background-color: var(--wall);
+  background-image:
+    radial-gradient(circle, rgb(22 22 26 / 0.18) 1.5px, transparent 2.2px),
+    linear-gradient(to bottom, rgb(22 22 26 / 0.07) 1px, transparent 1px),
+    linear-gradient(to right, rgb(22 22 26 / 0.05) 1px, transparent 1px);
+  background-size: 36px 36px, 100% 540px, 50% 100%;
+  background-position: 18px 18px, 0 0, 0 0;
+}
+
+@layer components {
+  /* Extra-wide black caps for headings, prices, labels */
+  .display {
+    font-weight: 900;
+    font-stretch: 125%;
+    font-variation-settings: "wdth" 125;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    line-height: 0.92;
+  }
+  .display-narrow {
+    font-weight: 800;
+    font-stretch: 100%;
+    font-variation-settings: "wdth" 100;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+
+  /* A sign bolted to the wall: paper, ink outline, hard shadow and a bolt in each corner */
+  .sign {
+    position: relative;
+    border: 2px solid var(--ink);
+    border-radius: 1.25rem;
+    box-shadow: 6px 6px 0 var(--ink);
+    background:
+      radial-gradient(circle, var(--bolt) 0 3.5px, var(--ink) 4px 5px, transparent 5.5px) 0 0 / 26px 26px no-repeat,
+      radial-gradient(circle, var(--bolt) 0 3.5px, var(--ink) 4px 5px, transparent 5.5px) 100% 0 / 26px 26px no-repeat,
+      radial-gradient(circle, var(--bolt) 0 3.5px, var(--ink) 4px 5px, transparent 5.5px) 0 100% / 26px 26px no-repeat,
+      radial-gradient(circle, var(--bolt) 0 3.5px, var(--ink) 4px 5px, transparent 5.5px) 100% 100% / 26px 26px no-repeat,
+      var(--sign-bg, var(--paper));
+  }
+
+  /* Route tape, like the labels under the start hold of a boulder */
+  .tape {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.3rem 0.9rem 0.3rem 0.75rem;
+    background: var(--tape, var(--orange));
+    color: var(--tape-ink, var(--ink));
+    font-weight: 900;
+    font-stretch: 125%;
+    font-variation-settings: "wdth" 125;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1;
+    transform: rotate(-2deg);
+    /* torn ends */
+    clip-path: polygon(0 8%, 4% 0, 96% 6%, 100% 0, 98% 50%, 100% 100%, 95% 94%, 3% 100%, 0 92%, 2% 50%);
+  }
+
+  /* Buttons: chunky, with a hard shadow that presses in on tap */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0.7rem 1.4rem;
+    border: 2px solid var(--ink);
+    border-radius: 0.9rem;
+    background: var(--btn-bg, var(--orange));
+    color: var(--btn-ink, var(--ink));
+    box-shadow: 4px 4px 0 var(--ink);
+    font-weight: 900;
+    font-stretch: 112%;
+    font-variation-settings: "wdth" 112;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+  .btn:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 var(--ink);
+  }
+  .btn-ink { --btn-bg: var(--ink); --btn-ink: var(--paper); box-shadow: 4px 4px 0 var(--orange); }
+  .btn-ink:hover { box-shadow: 5px 5px 0 var(--orange); }
+  .btn-ink:active { box-shadow: 1px 1px 0 var(--orange); }
+  .btn-paper { --btn-bg: var(--paper); }
+  .btn-sm { min-height: 2.5rem; padding: 0.45rem 1rem; font-size: 0.85rem; }
+
+  /* Horizontal swipe rows (courses, posts) */
+  .swipe {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    padding-bottom: 0.75rem;
+    /* bleed to the sign edges (--pad is the sign padding) so cards peek in from the side */
+    margin-inline: calc(var(--pad, 1.25rem) * -1);
+    padding-inline: var(--pad, 1.25rem);
+    scroll-padding-inline: var(--pad, 1.25rem);
+  }
+  .swipe::-webkit-scrollbar { display: none; }
+  .swipe > * {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+  }
+}
+
+/* ---------- Modals ---------- */
+dialog::backdrop {
+  background: rgb(22 22 26 / 0.82);
+  backdrop-filter: blur(4px);
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+/* ---------- The route and the goat (components/wall/ClimbingRoute.tsx) ---------- */
+
+/* The goat faces left in the image; it is mirrored when it moves right */
+.goat-face {
+  transition: transform 0.18s ease;
+}
+.goat-face[data-face="right"] {
+  transform: scaleX(-1);
+}
+/* Resting on a hold: breathing and looking around */
+.goat-rest {
+  transform-origin: 50% 100%;
+  animation: goat-breathe 2.8s ease-in-out infinite;
+}
+.climber[data-moving="true"] .goat-rest {
+  animation: none;
+}
+/* On the crash pad at the end of the page */
+.climber[data-landed="true"] .goat-rest {
+  animation: goat-cheer 0.8s ease-in-out infinite;
+}
+.goat-bubble {
+  animation: bubble-pop 1.6s ease forwards;
+}
+
+@keyframes goat-breathe {
+  0%, 100% { transform: none; }
+  30% { transform: scale(1.03, 0.97); }
+  55% { transform: rotate(-5deg); }
+  75% { transform: rotate(2deg); }
+}
+@keyframes goat-cheer {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  25% { transform: translateY(-22%) rotate(-10deg); }
+  50% { transform: translateY(0) scale(1.08, 0.92); }
+  75% { transform: translateY(-22%) rotate(10deg); }
+}
+@keyframes bubble-pop {
+  0% { opacity: 0; transform: translateY(6px) scale(0.6); }
+  15%, 80% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-6px); }
+}
+
+/* Hero entrance on page load */
+.logo-in {
+  animation: logo-in 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.rise-in {
+  animation: rise-in 0.6s ease-out both;
+  animation-delay: var(--delay, 0.3s);
+}
+@keyframes logo-in {
+  from { opacity: 0; transform: scale(0.6) rotate(-8deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(1.25rem); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Map card: the pin bounces and the dotted route marches towards it */
+.pin-bounce {
+  animation: pin-bounce 1.6s cubic-bezier(0.3, 0, 0.3, 1) infinite;
+}
+@keyframes pin-bounce {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-10px); }
+}
+.route-march {
+  animation: route-march 1.2s linear infinite;
+}
+@keyframes route-march {
+  to { stroke-dashoffset: -24; }
+}
+
+/* Scroll hint arrow */
+.nudge {
+  animation: nudge 1.4s ease-in-out infinite;
+}
+@keyframes nudge {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+/* Scroll-driven entrances where supported (Chrome, Edge, Safari 26+); static elsewhere */
+@supports (animation-timeline: view()) {
+  /* Signs swing into place as if just hung on the wall */
+  .sign-in {
+    transform-origin: var(--hang, 50%) 0;
+    animation: sign-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 60%;
+  }
+  /* Holds pop onto the wall as they come into view */
+  .hold-in {
+    animation: hold-in linear both;
+    animation-timeline: view();
+    animation-range: entry 10% entry 90%;
+  }
+  /* Tape labels get slapped on */
+  .tape-in {
+    animation: tape-in linear both;
+    animation-timeline: view();
+    animation-range: entry 30% cover 35%;
+  }
+  /* Children rising one after the other, e.g. hours rows and gallery tiles */
+  .rise {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 80%;
+  }
+  .pop {
+    display: inline-block;
+    animation: pop linear both;
+    animation-timeline: view();
+    animation-range: entry 25% cover 40%;
+  }
+  .hero-out {
+    animation: hero-out linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 90vh;
+  }
+}
+@keyframes sign-in {
+  0% { opacity: 0; transform: translateY(2.5rem) rotate(var(--tilt, -4deg)); }
+  60% { opacity: 1; transform: rotate(calc(var(--tilt, -4deg) * -0.4)); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes hold-in {
+  from { transform: scale(0) rotate(-90deg); }
+  to { transform: none; }
+}
+@keyframes tape-in {
+  from { opacity: 0; transform: scale(1.6) rotate(-12deg); }
+  to { opacity: 1; transform: rotate(-2deg); }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(1.5rem); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes pop {
+  0% { opacity: 0; transform: scale(0.5) rotate(-6deg); }
+  70% { opacity: 1; transform: scale(1.08) rotate(2deg); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes hero-out {
+  to { transform: translateY(-12%) scale(0.9); opacity: 0.35; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

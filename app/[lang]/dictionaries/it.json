@@ -1,0 +1,129 @@
+{
+  "meta": {
+    "title": "Chiodo Fisso · Sala boulder a Tolmezzo",
+    "description": "Sala boulder a Tolmezzo: Moonboard 40°, spray wall, oltre 90 blocchi, corsi, eventi e abbonamenti."
+  },
+  "nav": {
+    "info": "Orari ed eventi",
+    "courses": "Corsi",
+    "plans": "Abbonamenti",
+    "gallery": "Gallery",
+    "merch": "Merch",
+    "contacts": "Contatti",
+    "menu": "Menu",
+    "language": "Lingua",
+    "backToTop": "Torna su"
+  },
+  "hero": {
+    "logoAlt": "Chiodo Fisso",
+    "cta": "Corsi in arrivo!",
+    "social": "Seguici sui social!",
+    "tagline": "Sala boulder a Tolmezzo",
+    "scrollHint": "Scorri: la capretta scende con te"
+  },
+  "info": {
+    "title": "Orari segreteria e sala boulder",
+    "lastEntry": "Ultimo ingresso alle 19:00",
+    "hours": [
+      {
+        "days": "Lunedì",
+        "time": "15–21"
+      },
+      {
+        "days": "Martedì",
+        "time": "17–21"
+      },
+      {
+        "days": "Mercoledì",
+        "time": "15–21"
+      },
+      {
+        "days": "Giovedì",
+        "time": "17–21"
+      },
+      {
+        "days": "Venerdì",
+        "time": "15–21"
+      },
+      {
+        "days": "Sabato",
+        "time": "10–13"
+      }
+    ],
+    "note": "*Orari destinati agli ingressi singoli",
+    "write": "Scrivici!",
+    "eventLabel": "Prossimo evento",
+    "eventCta": "Scopri l'evento",
+    "galleryCta": "Esplora la gallery!"
+  },
+  "blog": {
+    "title": "Eventi e novità",
+    "readMore": "Leggi tutto",
+    "photos": "{count} foto",
+    "close": "Chiudi",
+    "empty": "Ancora nessun evento. Torna presto!"
+  },
+  "courses": {
+    "title": "Corsi in programma",
+    "comingSoon": "Corsi in arrivo!",
+    "contact": "Scrivici qui!",
+    "whatsappMessage": "Ciao! Vorrei informazioni sul corso: {course}",
+    "empty": "Nuovi corsi in arrivo."
+  },
+  "plans": {
+    "title": "Come accedere:",
+    "empty": "Prezzi in aggiornamento. Scrivici per info."
+  },
+  "gallery": {
+    "title": "Gallery",
+    "subtitle": "Halloween party · SBUF2026 · Corso tracciatori",
+    "empty": "Nessuna foto per ora."
+  },
+  "facts": {
+    "title": "La sala",
+    "items": [
+      "Moonboard 40° & spray wall",
+      "+ di 90 blocchi (80–100)",
+      "600 m² di palestra",
+      "Più di 400 m² di parete"
+    ]
+  },
+  "merch": {
+    "title": "Merch",
+    "subtitle": "Pre-ordina la tua t-shirt!",
+    "price": "20€ + spese di spedizione o ritiro in sede",
+    "cta": "Clicca qui!",
+    "whatsappMessage": "Ciao! Vorrei pre-ordinare la t-shirt di Chiodo Fisso.",
+    "imageAlt": "T-shirt nera con la capretta di Chiodo Fisso"
+  },
+  "contacts": {
+    "infoTitle": "Per info:",
+    "whatsapp": "Scrivici su WhatsApp",
+    "findUs": "Ci trovi qui:",
+    "distances": [
+      "Da Udine Nord 34 minuti",
+      "Da Udine Sud 40 minuti",
+      "Da Gemona 20 minuti"
+    ],
+    "openMap": "Apri in Google Maps",
+    "goatLine": "No sta fa la cjavre… us spietìn!",
+    "addressLabel": "Indirizzo",
+    "address": "Via Esempio 1, 33028 Tolmezzo (UD)",
+    "socialLabel": "Social",
+    "emailLabel": "Email",
+    "email": "info@example.com"
+  },
+  "sponsors": {
+    "title": "Sponsor e collaborazioni"
+  },
+  "lightbox": {
+    "close": "Chiudi",
+    "previous": "Foto precedente",
+    "next": "Foto successiva",
+    "counter": "{current} di {total}"
+  },
+  "footer": {
+    "rights": "Tutti i diritti riservati.",
+    "landed": "Atterraggio perfetto!"
+  }
+}
