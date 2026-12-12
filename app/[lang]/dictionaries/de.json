@@ -4,7 +4,7 @@
     "description": "Boulderhalle in Tolmezzo: Moonboard 40°, Spraywall, über 90 Boulder, Kurse, Events und Abos."
   },
   "nav": {
-    "info": "Zeiten & Events",
+    "info": "Öffnungszeiten",
     "courses": "Kurse",
     "plans": "Preise",
     "gallery": "Galerie",
@@ -15,68 +15,41 @@
     "backToTop": "Nach oben"
   },
   "hero": {
-    "logoAlt": "Chiodo Fisso",
-    "cta": "Kurse kommen bald!",
-    "social": "Folgt uns!",
-    "tagline": "Boulderhalle in Tolmezzo",
-    "scrollHint": "Scroll: die Ziege klettert mit dir runter"
+    "logoAlt": "Chiodo Fisso"
   },
   "info": {
-    "title": "Öffnungszeiten Büro und Boulderhalle",
+    "title": "Öffnungszeiten",
     "lastEntry": "Letzter Einlass um 19:00 Uhr",
     "hours": [
       {
-        "days": "Montag",
-        "time": "15–21"
+        "days": "Mo · Mi · Fr",
+        "time": "15:00–21:00"
       },
       {
-        "days": "Dienstag",
-        "time": "17–21"
-      },
-      {
-        "days": "Mittwoch",
-        "time": "15–21"
-      },
-      {
-        "days": "Donnerstag",
-        "time": "17–21"
-      },
-      {
-        "days": "Freitag",
-        "time": "15–21"
+        "days": "Di · Do",
+        "time": "17:00–21:00"
       },
       {
         "days": "Samstag",
-        "time": "10–13"
+        "time": "10:00–13:00"
       }
     ],
-    "note": "*Zeiten für Einzeleintritte",
-    "write": "Schreib uns!",
-    "eventLabel": "Nächstes Event",
-    "eventCta": "Zum Event",
-    "galleryCta": "Zur Galerie!"
-  },
-  "blog": {
-    "title": "Events und News",
-    "readMore": "Weiterlesen",
-    "photos": "{count} Fotos",
-    "close": "Schließen",
-    "empty": "Noch keine Events. Schau bald wieder vorbei!"
+    "note": "*Zeiten für Einzeleintritte"
   },
   "courses": {
-    "title": "Kursprogramm",
-    "comingSoon": "Kurse kommen bald!",
+    "title": "Unsere Kurse",
     "contact": "Schreib uns!",
     "whatsappMessage": "Hallo! Ich hätte gern Infos zum Kurs: {course}",
     "empty": "Neue Kurse folgen bald."
   },
   "plans": {
-    "title": "Eintritt:",
+    "title": "Eintritt",
+    "signup": "Jetzt abonnieren",
     "empty": "Preise werden aktualisiert. Schreib uns für Infos."
   },
   "gallery": {
     "title": "Galerie",
-    "subtitle": "Halloween Party · SBUF2026 · Routenbau-Kurs",
+    "albumCta": "Fotos ansehen",
     "empty": "Noch keine Fotos."
   },
   "facts": {
@@ -84,7 +57,6 @@
     "items": [
       "Moonboard 40° & Spraywall",
       "Über 90 Boulder (80–100)",
-      "600 m² Halle",
       "Über 400 m² Kletterwand"
     ]
   },
@@ -99,31 +71,17 @@
   "contacts": {
     "infoTitle": "Infos:",
     "whatsapp": "Schreib uns auf WhatsApp",
-    "findUs": "Hier findest du uns:",
-    "distances": [
-      "34 Minuten von Udine Nord",
-      "40 Minuten von Udine Süd",
-      "20 Minuten von Gemona"
-    ],
     "openMap": "In Google Maps öffnen",
-    "goatLine": "No sta fa la cjavre… us spietìn!",
     "addressLabel": "Adresse",
-    "address": "Via Esempio 1, 33028 Tolmezzo (UD)",
+    "address": "Via Officina Elettrica 7, 33028 Tolmezzo (UD)",
     "socialLabel": "Social",
     "emailLabel": "E-Mail",
-    "email": "info@example.com"
+    "email": "associazionechiodofisso@gmail.com"
   },
   "sponsors": {
     "title": "Sponsoren und Partner"
   },
-  "lightbox": {
-    "close": "Schließen",
-    "previous": "Vorheriges Foto",
-    "next": "Nächstes Foto",
-    "counter": "{current} von {total}"
-  },
   "footer": {
-    "rights": "Alle Rechte vorbehalten.",
-    "landed": "Saubere Landung!"
+    "rights": "Alle Rechte vorbehalten."
   }
 }

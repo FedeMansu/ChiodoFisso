@@ -1,7 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Dev server only: let phones on the local network open it (e.g. http://192.168.1.57:3000).
+  // Without this, Next blocks its dev scripts for any host other than localhost,
+  // and the page loads without JavaScript (no menu, no holds, no goat).
+  allowedDevOrigins: ["192.168.*.*", "10.*.*.*", "*.local"],
   experimental: {
     agentFeedback: true,
     // The root layout lives under app/[lang], so unmatched URLs use app/global-not-found.tsx
@@ -9,15 +12,6 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: true,
-  images: {
-    // Photos are stored as URLs. Local files live in /public/uploads.
-    // Add any external host you use for photos here.
-    remotePatterns: [
-      // Placeholder photos used by db/seed.sql (picsum redirects to fastly.picsum.photos)
-      new URL("https://picsum.photos/**"),
-      new URL("https://fastly.picsum.photos/**"),
-    ],
-  },
   turbopack: {
     rules: {
       "*.css": {

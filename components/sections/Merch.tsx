@@ -38,7 +38,7 @@ export default function Merch({ dict, side }: { dict: Dictionary["merch"]; side:
             href={whatsappUrl(dict.whatsappMessage)}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn mt-5 w-full sm:w-auto"
+            className="btn btn-whatsapp mt-5 w-full sm:w-auto"
           >
             <WhatsAppIcon />
             {dict.cta}

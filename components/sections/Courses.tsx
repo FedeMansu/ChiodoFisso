@@ -3,7 +3,7 @@ import type { Dictionary } from "@/app/[lang]/dictionaries";
 import { WhatsAppIcon } from "@/components/icons";
 import Sign, { type Side } from "@/components/wall/Sign";
 import { format, pick, type Locale } from "@/lib/i18n";
-import { getCourses } from "@/lib/info";
+import { getCourses } from "@/lib/content";
 import { whatsappUrl } from "@/lib/site";
 
 const ACCENTS = ["var(--sun)", "var(--pink)", "var(--teal)", "var(--green)"];
@@ -19,7 +19,6 @@ export default async function Courses({
   side: Side;
 }) {
   const courses = await getCourses();
-  const comingSoon = courses.length > 0 && courses.every((c) => !c.schedule && !c.priceLabel);
 
   return (
     <Sign
@@ -29,13 +28,6 @@ export default async function Courses({
       tape="var(--violet)"
       tapeInk="var(--paper)"
       title={dict.title}
-      badge={
-        comingSoon && (
-          <span className="display rotate-3 rounded-full border-2 border-ink bg-sun px-3 py-1.5 text-xs">
-            {dict.comingSoon}
-          </span>
-        )
-      }
     >
       {courses.length === 0 ? (
         <p className="display text-xl">{dict.empty}</p>
@@ -53,6 +45,8 @@ export default async function Courses({
                     {course.imageUrl && (
                       <Image
                         src={course.imageUrl}
+                        // Links from the sheet can point anywhere: only files in /public are optimized
+                        unoptimized={!course.imageUrl.startsWith("/")}
                         alt=""
                         fill
                         sizes="(min-width: 1024px) 16rem, (min-width: 640px) 45vw, 80vw"
@@ -83,7 +77,7 @@ export default async function Courses({
                       href={whatsappUrl(format(dict.whatsappMessage, { course: name }))}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn btn-sm mt-4 self-start"
+                      className="btn btn-whatsapp btn-sm mt-4 self-start"
                     >
                       <WhatsAppIcon className="h-4 w-4" />
                       {dict.contact}

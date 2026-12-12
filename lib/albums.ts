@@ -1,30 +1,23 @@
 import "server-only";
 import { intlLocale, pick, type Locale } from "@/lib/i18n";
-import { getPosts } from "@/lib/posts";
-import type { PostView } from "@/types";
+import { getEvents } from "@/lib/content";
+import type { AlbumView } from "@/types";
 
-/** Published posts, localized and ready for display (newest first). */
-export async function getPostViews(lang: Locale): Promise<PostView[]> {
-  const posts = await getPosts();
+/** Events as gallery cards, localized, newest first. The photos are on Google Photos. */
+export async function getAlbums(lang: Locale): Promise<AlbumView[]> {
+  const events = await getEvents();
   const dateFormat = new Intl.DateTimeFormat(intlLocale[lang], {
     dateStyle: "long",
     timeZone: "Europe/Rome",
   });
 
-  return posts.map((post) => {
-    const title = pick(post.title, lang);
-    return {
-      slug: post.slug,
-      title,
-      excerpt: pick(post.excerpt, lang),
-      paragraphs: pick(post.body, lang)
-        .split(/\n\s*\n/)
-        .map((p) => p.trim())
-        .filter(Boolean),
-      coverUrl: post.coverUrl ?? post.images[0]?.url ?? null,
-      date: dateFormat.format(new Date(post.publishedAt)),
-      dateTime: post.publishedAt,
-      images: post.images.map((image) => ({ url: image.url, alt: pick(image.alt, lang) || title })),
-    };
-  });
+  return events.map((event) => ({
+    id: event.id,
+    title: pick(event.title, lang),
+    albumUrl: event.albumUrl,
+    coverUrl: event.coverUrl,
+    // Noon in Rome, so the formatted day is the one written in the sheet
+    date: dateFormat.format(new Date(`${event.date}T12:00:00+01:00`)),
+    dateTime: event.date,
+  }));
 }

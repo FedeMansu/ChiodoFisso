@@ -1,5 +1,4 @@
 import type { Dictionary } from "@/app/[lang]/dictionaries";
-import Goat from "@/components/goat/Goat";
 import { ArrowIcon, WhatsAppIcon } from "@/components/icons";
 import Sign, { type Side } from "@/components/wall/Sign";
 import { site, whatsappUrl } from "@/lib/site";
@@ -56,31 +55,21 @@ export default function Contacts({ dict, title, side }: { dict: Dictionary["cont
   return (
     <Sign id="contacts" side={side} grade="7c" tape="var(--teal)" title={title}>
       <div className="grid gap-6 md:grid-cols-2">
-        <div>
+        <div className="min-w-0">
           <a
             href={whatsappUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-3 rounded-xl border-2 border-ink bg-green p-3 transition-transform duration-150 active:scale-[0.98]"
+            className="flex items-center gap-2 rounded-xl border-2 border-ink bg-green p-3 transition-transform min-[360px]:gap-3 duration-150 active:scale-[0.98]"
           >
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-paper">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-paper min-[360px]:h-11 min-[360px]:w-11">
               <WhatsAppIcon />
             </span>
             <span>
               <span className="block text-sm font-semibold">{dict.whatsapp}</span>
-              <span className="display-narrow block whitespace-nowrap text-xl font-black">{site.whatsappDisplay}</span>
+              <span className="display-narrow block whitespace-nowrap text-[clamp(0.9rem,4.6vw,1.25rem)] font-black">{site.whatsappDisplay}</span>
             </span>
           </a>
-
-          <h3 className="display-narrow mt-6 text-sm text-muted">{dict.findUs}</h3>
-          <ul className="mt-2 space-y-1.5">
-            {dict.distances.map((line) => (
-              <li key={line} className="rise flex items-center gap-2 font-semibold">
-                <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full border-2 border-ink bg-orange" />
-                {line}
-              </li>
-            ))}
-          </ul>
 
           <dl className="mt-6 grid gap-4 text-sm sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
             <div>
@@ -90,7 +79,7 @@ export default function Contacts({ dict, title, side }: { dict: Dictionary["cont
             <div>
               <dt className="display-narrow text-muted">{dict.emailLabel}</dt>
               <dd className="mt-0.5 font-semibold">
-                <a href={`mailto:${dict.email}`} className="underline decoration-2 underline-offset-2">
+                <a href={`mailto:${dict.email}`} className="underline decoration-2 underline-offset-2 [overflow-wrap:anywhere]">
                   {dict.email}
                 </a>
               </dd>
@@ -104,7 +93,7 @@ export default function Contacts({ dict, title, side }: { dict: Dictionary["cont
                     href={s.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded-full border-2 border-ink bg-paper px-3 py-1 font-semibold transition-colors hover:bg-sun"
+                    className="rounded-full border-2 border-ink bg-paper px-3 py-1 font-semibold transition-colors hover:bg-orange"
                   >
                     {s.name}
                   </a>
@@ -116,10 +105,6 @@ export default function Contacts({ dict, title, side }: { dict: Dictionary["cont
 
         <div>
           <MapCard label={dict.openMap} />
-          <p className="mt-4 flex items-center gap-3">
-            <Goat className="w-12 shrink-0" sizes="48px" />
-            <span className="display text-base">{dict.goatLine}</span>
-          </p>
         </div>
       </div>
     </Sign>

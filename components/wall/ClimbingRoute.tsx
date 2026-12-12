@@ -7,7 +7,8 @@ import { HOLD_SHAPES, HOLD_VIEWBOX } from "@/components/wall/holdShapes";
 /**
  * The goat's route down the wall.
  *
- * Holds are laid out from the page itself: two in the hero (`data-route-start`),
+ * Holds are laid out from the page itself: the board's two start holds in the hero
+ * (`data-route-start-hold`, drawn by the hero itself),
  * a zig-zag in the free strip of wall beside every sign (`data-sign` +
  * `data-side`), one in each gap between signs, and the crash pad at the end
  * (`data-route-end`). Extra holds of other colours are sprinkled around so it
@@ -29,13 +30,66 @@ interface Hold {
   rotate: number;
   color: string;
   kind: "route" | "start" | "decor" | "pad";
+  /** Where the goat's hooves go when it stands on this hold */
+  foot: number;
 }
 
 const DECOR_COLORS = ["var(--teal)", "var(--violet)", "var(--pink)", "var(--green)", "var(--sun)"];
 /** Where the goat waits, as a fraction of the screen height */
 const LOOKOUT = 0.62;
 /** Vertical distance between two moves on the route */
-const SPACING = 150;
+const SPACING = 200;
+/** Tiny decorative holds between two moves of the route (kept few, so the wall stays calm) */
+const TINY_PER_MOVE = 1;
+/** Hold size multiplier: phones have only a narrow strip of wall beside the signs */
+const holdScale = (wallWidth: number) => (wallWidth < 640 ? 1 : 1.45);
+/**
+ * The front hooves in capretta.png, as a fraction of the image width. The goat
+ * is mirrored around this point (see .goat-face), so it is the same both ways.
+ */
+const HOOF_X = 0.42;
+/** Height / width of capretta.png */
+const GOAT_RATIO = 800 / 781;
+/** The hooves' lowest point, as a fraction of the image height (the rest is transparent) */
+const GOAT_BOTTOM = 0.978;
+
+/** Points along each hold outline (viewBox units), sampled once from the path data. */
+const OUTLINES = HOLD_SHAPES.map((d) => {
+  const n = d.match(/-?\d+(?:\.\d+)?/g)!.map(Number);
+  const points: [number, number][] = [];
+  // "M x y" then "C x1 y1 x2 y2 x y" segments
+  for (let i = 2; i + 5 < n.length; i += 6) {
+    const [x0, y0] = [n[i - 2], n[i - 1]];
+    for (let t = 0; t <= 1; t += 0.05) {
+      const u = 1 - t;
+      points.push([
+        u * u * u * x0 + 3 * u * u * t * n[i] + 3 * u * t * t * n[i + 2] + t * t * t * n[i + 4],
+        u * u * u * y0 + 3 * u * u * t * n[i + 1] + 3 * u * t * t * n[i + 3] + t * t * t * n[i + 5],
+      ]);
+    }
+  }
+  return points;
+});
+
+/**
+ * Distance from a hold's centre up to its top edge (outline + stroke), right
+ * under the hooves, once the hold is drawn at `size` px and rotated.
+ */
+function holdTop(shape: number, rotate: number, size: number) {
+  const scale = size / 40; // viewBox is 40 wide
+  const a = (rotate * Math.PI) / 180;
+  const [cos, sin] = [Math.cos(a), Math.sin(a)];
+  let top = 0;
+  let topAnywhere = 0;
+  for (const [px, py] of OUTLINES[shape]) {
+    const x = (px * cos - py * sin) * scale;
+    const y = (px * sin + py * cos) * scale;
+    topAnywhere = Math.min(topAnywhere, y);
+    if (Math.abs(x) <= 3) top = Math.min(top, y);
+  }
+  // Outer edge of the 2.2 stroke, minus 2px so the hooves press onto it
+  return -(top || topAnywhere) + 1.1 * scale - 2;
+}
 
 // Deterministic pseudo-random numbers, so the wall looks the same on every visit
 const rand = (n: number) => {
@@ -45,6 +99,7 @@ const rand = (n: number) => {
 
 function layoutRoute(wall: HTMLElement): Hold[] {
   const width = wall.clientWidth;
+  const k = holdScale(width);
   // Layout position relative to the wall. Offsets ignore CSS transforms, so the
   // signs' entrance animations don't move the holds around.
   const box = (el: HTMLElement) => {
@@ -59,28 +114,37 @@ function layoutRoute(wall: HTMLElement): Hold[] {
 
   const holds: Hold[] = [];
   let n = 0;
-  const add = (x: number, y: number, kind: Hold["kind"], color = "var(--orange)", size = 30 + rand(n) * 10) => {
-    holds.push({ x, y, size, shape: n % HOLD_SHAPES.length, rotate: Math.round(rand(n + 99) * 360), color, kind });
+  const add = (x: number, y: number, kind: Hold["kind"], color = "var(--orange)", size = (30 + rand(n) * 10) * k) => {
+    const shape = n % HOLD_SHAPES.length;
+    // Holds the goat stands on stay roughly level, like a jug; the others turn any way
+    const rotate = kind === "decor" ? Math.round(rand(n + 99) * 360) : Math.round((rand(n + 99) - 0.5) * 50);
+    holds.push({ x, y, size, shape, rotate, color, kind, foot: y - holdTop(shape, rotate, size) });
     n++;
   };
 
-  const start = wall.querySelector<HTMLElement>("[data-route-start]");
-  if (start) {
-    const r = box(start);
-    add(r.left + (r.right - r.left) * 0.7, r.top + (r.bottom - r.top) * 0.3, "start", "var(--sun)");
-    // (the "Start" tape sits in the bottom corner of the zone, below this one)
-    add(r.left + (r.right - r.left) * 0.3, r.top + (r.bottom - r.top) * 0.6, "start", "var(--sun)");
+  // The board's start holds: zero-height markers at each hold's centre, as wide as the hold
+  let previousBottom: number | null = null;
+  for (const marker of wall.querySelectorAll<HTMLElement>("[data-route-start-hold]")) {
+    const r = box(marker);
+    const shape = Number(marker.dataset.shape);
+    const rotate = Number(marker.dataset.rotate);
+    const size = marker.offsetWidth;
+    holds.push({ x: r.left, y: r.top, size, shape, rotate, color: "", kind: "start", foot: r.top - holdTop(shape, rotate, size) });
+    // the board's own bottom edge, so the next hold goes on the wall below it
+    const board = marker.closest<HTMLElement>("section");
+    previousBottom = board ? box(board).bottom : r.top + size;
   }
+  // The route runs top to bottom (the board lists its holds bottom row first)
+  holds.sort((a, b) => a.y - b.y);
 
-  let previousBottom: number | null = start ? box(start).bottom : null;
   for (const sign of wall.querySelectorAll<HTMLElement>("[data-sign]")) {
     const r = box(sign);
     const signOnLeft = sign.dataset.side === "left";
-    // The free strip of wall beside the sign (+ room for its hard shadow)
-    const laneLeft = signOnLeft ? r.right + 12 : 6;
+    // The free strip of wall beside the sign (+ room for its corner tape)
+    const laneLeft = signOnLeft ? r.right + 16 : 6;
     const laneRight = signOnLeft ? width - 6 : r.left - 6;
     const center = (laneLeft + laneRight) / 2;
-    const swing = Math.max(0, Math.min(70, (laneRight - laneLeft) / 2 - 22));
+    const swing = Math.max(0, Math.min(70, (laneRight - laneLeft) / 2 - 22 * k));
 
     // One hold in the gap between two signs, where the route crosses over
     if (previousBottom !== null && r.top - previousBottom > 30) {
@@ -89,13 +153,25 @@ function layoutRoute(wall: HTMLElement): Hold[] {
 
     const height = r.bottom - r.top;
     const moves = Math.max(2, Math.round((height - 60) / SPACING) + 1);
-    for (let k = 0; k < moves; k++) {
-      const y = r.top + 34 + (k * (height - 68)) / (moves - 1);
-      const x = center + (k % 2 ? 1 : -1) * swing * (0.55 + 0.45 * rand(n));
+    const gap = (height - 68) / (moves - 1);
+    for (let m = 0; m < moves; m++) {
+      const y = r.top + 34 + m * gap;
+      const x = center + (m % 2 ? 1 : -1) * swing * (0.55 + 0.45 * rand(n));
       add(x, y, "route");
-      // A hold of another route nearby, smaller and not used by the goat
-      if (swing > 4 || rand(n) > 0.4) {
-        add(center + (k % 2 ? -1 : 1) * swing * 0.9 + (rand(n) - 0.5) * 16, y + SPACING * 0.45, "decor", DECOR_COLORS[n % DECOR_COLORS.length], 18 + rand(n) * 8);
+      if (m === moves - 1) break;
+      // Once in a while a hold of another route nearby, smaller and not used by the goat
+      if (rand(n) > 0.75) {
+        add(center + (m % 2 ? -1 : 1) * swing * 0.9 + (rand(n) - 0.5) * 16, y + gap * 0.45, "decor", DECOR_COLORS[n % DECOR_COLORS.length], (18 + rand(n) * 8) * k);
+      }
+      // Tiny holds (screw-ons, footholds) scattered across the strip, between the moves
+      for (let t = 0; t < TINY_PER_MOVE; t++) {
+        add(
+          laneLeft + 6 + rand(n) * Math.max(0, laneRight - laneLeft - 12),
+          y + gap * ((t + 0.5) / TINY_PER_MOVE) + (rand(n + 7) - 0.5) * gap * 0.2,
+          "decor",
+          DECOR_COLORS[n % DECOR_COLORS.length],
+          (9 + rand(n + 3) * 5) * k,
+        );
       }
     }
     previousBottom = r.bottom;
@@ -104,13 +180,16 @@ function layoutRoute(wall: HTMLElement): Hold[] {
   const end = wall.querySelector<HTMLElement>("[data-route-end]");
   if (end) {
     const r = box(end);
-    add((r.left + r.right) / 2, r.top + 6, "pad");
+    // On the top surface of the pad's right section (see CrashPad), clear of the button
+    const y = r.top + (r.bottom - r.top) * 0.38;
+    add(r.left + (r.right - r.left) * (width < 640 ? 0.8 : 0.76), y, "pad");
+    holds[holds.length - 1].foot = y;
   }
   return holds;
 }
 
 const sameLayout = (a: Hold[], b: Hold[]) =>
-  a.length === b.length && a.every((h, i) => h.x === b[i].x && h.y === b[i].y && h.size === b[i].size);
+  a.length === b.length && a.every((h, i) => h.x === b[i].x && h.y === b[i].y && h.size === b[i].size && h.foot === b[i].foot);
 
 export default function ClimbingRoute() {
   const layerRef = useRef<HTMLDivElement>(null);
@@ -138,11 +217,11 @@ export default function ClimbingRoute() {
     let maxScroll = 0;
 
     const at = (x: number, y: number) =>
-      // Feet (bottom centre of the goat) on top of the hold
-      `translate(${x - goatW / 2}px, ${y - goatH + 4}px)`;
+      // Front hooves (bottom of the goat, HOOF_X across) on the point x, y
+      `translate(${x - goatW * HOOF_X}px, ${y - goatH * GOAT_BOTTOM}px)`;
     const place = (i: number) => {
       const hold = route[i];
-      climber.style.transform = `${at(hold.x, hold.y - hold.size * 0.25)} rotate(0deg) scale(1, 1)`;
+      climber.style.transform = `${at(hold.x, hold.foot)} rotate(0deg) scale(1, 1)`;
       climber.dataset.landed = String(route[i].kind === "pad");
     };
 
@@ -165,8 +244,8 @@ export default function ClimbingRoute() {
     const leap = (to: number) => {
       const from = route[current];
       const dest = route[to];
-      const fy = from.y - from.size * 0.25;
-      const ty = dest.y - dest.size * 0.25;
+      const fy = from.foot;
+      const ty = dest.foot;
       const dx = dest.x - from.x;
       const dy = ty - fy;
       if (Math.abs(dx) > 3) face.dataset.face = dx > 0 ? "right" : "left";
@@ -217,7 +296,8 @@ export default function ClimbingRoute() {
 
     const relayout = () => {
       goatW = climber.offsetWidth;
-      goatH = climber.offsetHeight;
+      // From the image's proportions: the box around it can be taller (inline spacing)
+      goatH = goatW * GOAT_RATIO;
       wallTop = wall.getBoundingClientRect().top + window.scrollY;
       maxScroll = document.documentElement.scrollHeight - window.innerHeight;
 
@@ -266,7 +346,7 @@ export default function ClimbingRoute() {
 
   return (
     <>
-      {/* Holds: above the hero's orange panel (z-1), below the signs (z-10) */}
+      {/* Holds: above the hero's panel (z-1), below the signs (z-10) */}
       <div ref={layerRef} aria-hidden="true" className="pointer-events-none absolute inset-0 z-[1] overflow-hidden">
         {/* Each hold shape is defined once and reused; the colour comes from `color` */}
         <svg className="absolute h-0 w-0">
@@ -278,7 +358,8 @@ export default function ClimbingRoute() {
           ))}
         </svg>
         {holds.map((hold, i) =>
-          hold.kind === "pad" ? null : (
+          // the pad and the board's start holds draw themselves
+          hold.kind === "pad" || hold.kind === "start" ? null : (
             <svg
               key={i}
               className={`hold-in absolute -translate-x-1/2 -translate-y-1/2 ${hold.kind === "decor" ? "opacity-70" : ""}`}
@@ -302,7 +383,7 @@ export default function ClimbingRoute() {
         ref={climberRef}
         aria-hidden="true"
         data-ready="false"
-        className="climber absolute left-0 top-0 z-20 w-[3.25rem] origin-bottom opacity-0 transition-opacity duration-500 data-[ready=true]:opacity-100 sm:w-16"
+        className="climber absolute left-0 top-0 z-20 w-20 origin-[42%_100%] opacity-0 transition-opacity duration-500 data-[ready=true]:opacity-100 sm:w-[6.5rem]"
       >
         <button
           type="button"
@@ -320,7 +401,7 @@ export default function ClimbingRoute() {
           )}
           <div ref={faceRef} data-face="left" className="goat-face">
             <div className="goat-rest">
-              <Goat sizes="64px" className="w-full drop-shadow-[2px_3px_0_rgb(22_22_26/0.25)]" />
+              <Goat sizes="104px" className="w-full drop-shadow-[2px_3px_0_rgb(22_22_26/0.25)]" />
             </div>
           </div>
         </button>

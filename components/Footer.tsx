@@ -1,62 +1,46 @@
-import Link from "next/link";
+import Image from "next/image";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
-import Goat from "@/components/goat/Goat";
-import { locales, localeNames, type Locale } from "@/lib/i18n";
 import { site } from "@/lib/site";
 
 /**
- * The gym floor: sponsors, socials, languages. Kept short on purpose: at the
- * bottom of the page the crash pad above it must still be on screen, because
- * that is where the goat lands.
+ * The foot of the wall, on OSB like the wall panels: sponsors and copyright. The
+ * language switcher is in the header, the socials in the contacts sign.
+ * Kept short on purpose: at the bottom of the page the crash pad above it must
+ * still be on screen, because that is where the goat lands.
  */
-export default function Footer({ dict, lang }: { dict: Dictionary; lang: Locale }) {
+export default function Footer({ dict }: { dict: Dictionary }) {
   return (
-    <footer className="border-t-2 border-ink bg-ink text-paper">
+    <footer className="osb border-t-2 border-ink text-ink">
       <div className="mx-auto max-w-6xl px-4 py-8 sm:px-8 sm:py-10">
-        <section aria-labelledby="sponsors-title" className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
-          <h2 id="sponsors-title" className="display-narrow text-xs text-paper/55">
+        <section aria-labelledby="sponsors-title" className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <h2 id="sponsors-title" className="display-narrow text-xs text-ink">
             {dict.sponsors.title}
           </h2>
-          <ul className="display flex flex-wrap gap-x-4 gap-y-1 text-sm">
-            {site.sponsors.map((name) => (
-              <li key={name}>{name}</li>
-            ))}
-          </ul>
-        </section>
-
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-4 border-t-2 border-dashed border-paper/20 pt-6 text-sm font-semibold">
-          <a href="#top" className="flex items-center gap-2.5 hover:text-sun">
-            <span className="rounded-full bg-paper p-1">
-              <Goat className="w-7" sizes="28px" />
-            </span>
-            <span>↑ {dict.nav.backToTop}</span>
-          </a>
-          <ul className="flex flex-wrap gap-4">
-            {site.social.map((s) => (
-              <li key={s.name}>
-                <a href={s.url} target="_blank" rel="noopener noreferrer" className="hover:text-sun">
-                  {s.name}
+          <ul className="flex flex-wrap items-center gap-x-8 gap-y-5 [--logo-h:3.4rem] sm:gap-x-10 sm:[--logo-h:4.2rem]">
+            {site.sponsors.map(({ name, logo, url }) => (
+              <li key={name}>
+                <a
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block transition-transform hover:-translate-y-0.5"
+                >
+                  <Image
+                    src={logo.src}
+                    width={logo.width}
+                    height={logo.height}
+                    alt={name}
+                    className="w-auto"
+                    // Wide logos get shorter, tall ones taller, so they all weigh about the same.
+                    style={{ height: `calc(var(--logo-h) / ${Math.pow(logo.width / logo.height, 0.3).toFixed(3)})` }}
+                  />
                 </a>
               </li>
             ))}
           </ul>
-          <ul className="flex flex-wrap gap-4">
-            {locales.map((locale) => (
-              <li key={locale}>
-                <Link
-                  href={`/${locale}`}
-                  hrefLang={locale}
-                  aria-current={locale === lang ? "true" : undefined}
-                  className={locale === lang ? "text-sun" : "hover:text-sun"}
-                >
-                  {localeNames[locale]}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+        </section>
 
-        <p className="mt-5 text-xs text-paper/55">
+        <p className="mt-6 border-t-2 border-dashed border-ink/25 pt-5 text-xs text-ink/65">
           © {site.name} {site.town} · {dict.footer.rights}
         </p>
       </div>

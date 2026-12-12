@@ -2,29 +2,17 @@ import type { Localized } from "@/lib/i18n";
 
 export type { Localized };
 
-export interface PostImage {
-  id: number;
-  url: string;
-  alt: Localized;
-  position: number;
-}
+// Content read from the Google Sheets spreadsheet (lib/content.ts). Ids are row numbers.
 
-export interface Post {
+/** An event: on the page, a card in the gallery linking to its album on Google Photos. */
+export interface Event {
   id: number;
-  slug: string;
   title: Localized;
-  excerpt: Localized;
-  body: Localized;
+  date: string; // ISO date, e.g. 2026-12-01
+  /** The event's photos on Google Photos */
+  albumUrl: string;
+  /** Optional cover photo: a file in /public (e.g. /gallery/name.jpg) or a direct image link */
   coverUrl: string | null;
-  publishedAt: string; // ISO date
-  images: PostImage[];
-}
-
-export interface GalleryImage {
-  id: number;
-  url: string;
-  alt: Localized;
-  position: number;
 }
 
 export interface Course {
@@ -40,20 +28,14 @@ export interface Course {
 
 // ---- Already-localized shapes passed from server to client components
 
-export interface Photo {
-  url: string;
-  alt: string;
-}
-
-export interface PostView {
-  slug: string;
+/** An event shown in the gallery: a card linking to its album on Google Photos. */
+export interface AlbumView {
+  id: number;
   title: string;
-  excerpt: string;
-  paragraphs: string[];
+  albumUrl: string;
   coverUrl: string | null;
   date: string; // formatted for display
   dateTime: string; // ISO, for <time dateTime>
-  images: Photo[];
 }
 
 export interface Plan {
@@ -61,6 +43,11 @@ export interface Plan {
   name: Localized;
   priceCents: number;
   period: Localized;
-  features: Localized<string[]>;
+  /** Short lines under the name */
+  features: Localized[];
+  /** Reduced prices under the main one; with tiers, `period` labels the main price */
+  tiers: { label: Localized; priceCents: number }[];
   highlighted: boolean;
+  /** An extra (e.g. shoe rental), shown under the plans */
+  addon: boolean;
 }

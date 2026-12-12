@@ -3,27 +3,21 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "node scripts/dev.mjs",
+    "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "db": "pglite-server --db=.pglite --port=54320 --max-connections=10",
-    "db:setup": "node scripts/db-setup.mjs",
-    "db:reset": "node scripts/db-setup.mjs --reset"
+    "logo:mask": "node scripts/logo-mask.mjs"
   },
   "dependencies": {
     "next": "16.5.1",
-    "pg": "^8.23.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "server-only": "^0.0.1"
   },
   "devDependencies": {
-    "@electric-sql/pglite": "^0.6.3",
-    "@electric-sql/pglite-socket": "^0.3.3",
     "@tailwindcss/turbopack": "4.3.5",
     "@types/node": "^24.19.5",
-    "@types/pg": "^8.23.1",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.5",

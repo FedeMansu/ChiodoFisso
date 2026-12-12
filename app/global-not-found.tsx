@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Archivo } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
+import SignPanel from "@/components/wall/SignPanel";
 import "./globals.css";
 
 const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"], axes: ["wdth"] });
@@ -17,6 +18,7 @@ export default function GlobalNotFound() {
     <html lang="it" className={archivo.variable}>
       <body className="grid min-h-screen place-items-center px-6 text-center">
         <main className="sign max-w-md p-8">
+          <SignPanel />
           <Image src="/brand/capretta.png" alt="" width={120} height={123} className="mx-auto" />
           <p className="display mt-4 text-7xl text-orange">404</p>
           <p className="display-narrow mt-3 text-sm">Pagina non trovata · Seite nicht gefunden · Page not found</p>

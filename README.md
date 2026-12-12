@@ -4,15 +4,15 @@ Single-page website for Chiodo Fisso, the bouldering gym in Tolmezzo, in Italian
 
 ### The design: "la parete"
 
-The whole page is a bouldering wall, designed for phones first. The background is a grey panel with a grid of bolt holes. Every section is a **sign** bolted to the wall, with an ink outline, a hard shadow, a bolt in each corner, and a tape label with a boulder grade (4, 5a, … 7c: the page gets "harder" as you go down). Signs alternate between the left and the right, and the strip of wall left free beside them carries the **route**: orange holds in a zig-zag, plus smaller holds of other colours for decoration.
+The whole page is a bouldering wall, designed for phones first, modelled on the gym's real walls: mostly light speckled panels with some OSB panels, angled seams between them, and T-nut holes in a staggered grid ([components/wall/WallPanels.tsx](components/wall/WallPanels.tsx); the textures are SVG noise in `globals.css`). The footer is OSB too. Every section is a **sign**: a white sheet taped to the wall across its top corners, the tape in the colour of its grade, like the gym's boulder cards ([SignPanel.tsx](components/wall/SignPanel.tsx)), with a tape label with a boulder grade (4, 5a, … 7c: the page gets "harder" as you go down). Signs alternate between the left and the right, and the strip of wall left free beside them carries the **route**: orange holds in a zig-zag, plus smaller holds of other colours for decoration.
 
 The page has:
 
-- **Hero**: the orange start panel with the logo. The route begins here, at the "Start" tape.
-- **Opening hours**, then the newest post as the **next event**
-- **Events and news**: older posts, swiped sideways on phones. Each post opens in a modal and has its own link (`/it#post-<slug>`)
-- **Courses** (swipeable cards), **prices** ("Come accedere"), **the gym in numbers**, **gallery**, **merch** and **contacts**
-- The **crash pad** at the foot of the wall, then the footer with the **sponsors**
+- **Hero**: the orange start zone, drawn as the gym's LED training board: the logo set into the board a little above the middle, with the holds under its shape cleared so they sit around it ([BoardClearance.tsx](components/wall/BoardClearance.tsx), using a mask of the logo made by `npm run logo:mask`), the real board's set on its grid (11 × 18, a blue or cream hold on every point, copied from a photo into `SET` in [Hero.tsx](components/sections/Hero.tsx)). Only the goat's two start holds are lit: blue, with green LEDs that come on at load.
+- **The gym in numbers** (Moonboard, boulders, …)
+- **Opening hours** and, on the same sign, the **prices** ("Come accedere", with its own `#plans` anchor for the menu): one card per ticket, reduced prices as a price list, shoe rental as an add-on, and, in the highlighted card (the yearly membership), a button to subscribe online on the club's management system (Golee, `signupUrl` in `lib/site.ts`)
+- **Courses** (swipeable cards), **gallery** (one card per event, linking to its photos on Google Photos), **merch** (currently turned off) and **contacts**
+- The **crash pad** at the foot of the wall, drawn after the gym's Brazz pads (a partner: three folding sections, the BRAZZ tag and the Brazz logo), with the "back to top" link, then the footer with the **sponsors** and the copyright (socials are in the contacts sign, languages in the header)
 
 Logo and goat come from the gym's Canva design. The font is [Archivo](https://fonts.google.com/specimen/Archivo): extra-wide black caps for headings, normal width for text.
 
@@ -20,7 +20,7 @@ Logo and goat come from the gym's Canva design. The font is [Archivo](https://fo
 
 [components/wall/ClimbingRoute.tsx](components/wall/ClimbingRoute.tsx) lays the holds out from the page itself:
 
-- two in the hero (`data-route-start`)
+- the board's two green start holds in the hero (`data-route-start-hold`)
 - a zig-zag beside every sign (`data-sign`, `data-side`)
 - one in each gap between signs, where the route crosses over
 - the crash pad at the end (`data-route-end`)
@@ -29,126 +29,64 @@ As you scroll, the goat climbs down the route so it stays a little below the mid
 
 Other animations: the hero logo bounces in, signs swing into place as if just hung, holds and tape labels pop on, rows rise, prices pop, and buttons press in when tapped. Scroll-driven effects use CSS scroll-driven animations; in browsers without support the content is simply shown. All animations are turned off for visitors who have *reduce motion* enabled.
 
-Built with Next.js 16 (App Router, Cache Components), React 19, Tailwind CSS v4 and PostgreSQL.
+Built with Next.js 16 (App Router, Cache Components), React 19 and Tailwind CSS v4. There is no database: courses, prices and events are read from a Google Sheets spreadsheet, and event photos stay on Google Photos.
 
 ## Getting started
 
-Requirements: Node 22+ (Node 20.12+ also works). No Postgres installation is needed for local development.
-
-### Local development (built-in database)
-
-The project ships with [PGlite](https://pglite.dev), a full Postgres that runs inside Node. Its data is saved in `.pglite/`, which git ignores.
+Requirements: Node 22+ (Node 20.12+ also works).
 
 ```bash
 npm install
-cp .env.example .env.local   # DATABASE_URL=postgres://postgres:postgres@127.0.0.1:54320/postgres
-                             # ADMIN_TOKEN=<a random secret, e.g. openssl rand -hex 24>
-
 npm run dev
 ```
 
-`npm run dev` starts the local database (unless it is already running), creates the tables, loads the sample content the first time, and then starts Next.js. Ctrl+C stops everything.
+Open [http://localhost:3000](http://localhost:3000). You are redirected to `/it`, `/de` or `/en` based on your browser language. Extra options go after `--`, e.g. `npm run dev -- -p 3001`.
 
-Open [http://localhost:3000](http://localhost:3000). You are redirected to `/it`, `/de` or `/en` based on your browser language.
-
-| Command | What it does |
-|---|---|
-| `npm run dev` | Database + setup + `next dev`. Extra options go after `--`, e.g. `npm run dev -- -p 3001` |
-| `npm run db` | Starts only the local database on port 54320 (for `npm run build` / `npm start`) |
-| `npm run db:setup` | Creates the tables and, only if the database is empty, loads `db/seed.sql` |
-| `npm run db:reset` | Deletes everything and starts again from the schema and sample content |
-
-> The page is prerendered from the database, so the database must also be running during `npm run build` and `npm start`.
-
-### Production
-
-Use a real PostgreSQL 14+ server and set `DATABASE_URL` and `ADMIN_TOKEN` in the environment. Load `db/schema.sql` once (for example with `psql "$DATABASE_URL" -f db/schema.sql`). `db/seed.sql` is only sample content.
+No environment variables are needed. `npm run build` and `npm start` work the same way; the build reads the spreadsheet, so it needs internet access once the sheet links are set.
 
 ## Editing content
 
 ### Static text (`app/[lang]/dictionaries/*.json`)
 
-Opening hours, the gym in numbers (`facts`), merch, contacts and all UI labels live in one JSON file per language: `it.json`, `de.json` and `en.json`. Keep the same keys in all three files. The Friulian lines ("No sta fa la cjavre… us spietìn!") are intentionally the same in every language.
+Opening hours, the gym in numbers (`facts`), merch, contacts and all UI labels live in one JSON file per language: `it.json`, `de.json` and `en.json`. Keep the same keys in all three files.
 
 ### Site settings (`lib/site.ts`)
 
-These are the same in every language: the WhatsApp number, social profiles, the Google Maps link and the sponsors.
+These are the same in every language: the WhatsApp number, social profiles, the Google Maps link, the sponsors (each needs a `logo` in `public/brand/sponsors/`, taken from its official site, and the `url` of its site; the footer sizes wide and tall logos so they look equally big), and the `merch` switch (set it to `true` to show the merch section and its menu entry again).
 
 > **Before going live:**
-> - The **address** and **email** in the dictionaries are placeholders. The Canva design only had template text there.
-> - Check the **social profile URLs** in `lib/site.ts`. They are derived from the handle `@chiodofissotolmezzo`.
-> - Replace the **placeholder photos** of courses, posts and the gallery in the database.
+> - Create the **content spreadsheet** and put its links in `lib/site.ts` (see below).
+> - Replace the **placeholder photos** of the courses and the event covers, and the placeholder album links.
 
 ### Brand assets (`public/brand/`)
 
 - `capretta.png`: the goat
-- `chiodo-fisso-scritta.png`: the logo lettering
+- `chiodo-fisso.png`: the logo
 
-The halftone eye bolt that completes the logo is drawn as SVG dots in [components/brand/chiodoHalftone.ts](components/brand/chiodoHalftone.ts), so it can be animated and recoloured.
 
-### Blog posts and gallery (API)
+### Courses, prices and events (Google Sheets)
 
-Write requests need the header `Authorization: Bearer $ADMIN_TOKEN`. Reads are public.
+These live in one Google Sheets spreadsheet with three tabs, **corsi**, **prezzi** and **eventi**. The site reads each tab through its "Publish to web" CSV link, so the spreadsheet itself can stay private: only the published tabs are public, read-only.
 
-| Method | Path | What it does |
-|---|---|---|
-| `GET` | `/api/posts` | List published posts with their photos |
-| `POST` | `/api/posts` | Create a post |
-| `GET` | `/api/posts/:id` | Get one post (including scheduled ones) |
-| `PUT` | `/api/posts/:id` | Update the fields sent. Sending `images` replaces all photos |
-| `DELETE` | `/api/posts/:id` | Delete a post and its photos |
-| `GET` | `/api/gallery` | List gallery photos |
-| `POST` | `/api/gallery` | Add a gallery photo |
-| `DELETE` | `/api/gallery/:id` | Remove a gallery photo |
+**Setting it up (once):**
 
-Translatable fields are objects with one key per language. `it` is required; a missing `de` or `en` falls back to Italian.
+1. Create a spreadsheet in Google Sheets and import the three templates in [content/](content/) (*File → Import → Upload*, choose *Insert new sheet(s)*), one tab per file. Name the tabs `corsi`, `prezzi` and `eventi`. They already hold the current content.
+2. *File → Share → Publish to web*: choose a tab, choose *Comma-separated values (.csv)*, publish and copy the link. Do it for each of the three tabs.
+3. Paste the three links into `sheets` in [lib/site.ts](lib/site.ts) and deploy.
 
-```bash
-curl -X POST http://localhost:3000/api/posts \
-  -H "Authorization: Bearer $ADMIN_TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "slug": "serata-film-2027",
-    "title":   { "it": "Serata film", "de": "Filmabend", "en": "Film night" },
-    "excerpt": { "it": "Venerdì proiettiamo il Reel Rock." },
-    "body":    { "it": "Primo paragrafo.\n\nSecondo paragrafo.", "en": "First paragraph.\n\nSecond paragraph." },
-    "coverUrl": "/uploads/film-cover.jpg",
-    "publishedAt": "2027-01-15T18:00:00+01:00",
-    "images": [
-      { "url": "/uploads/film-1.jpg", "alt": { "it": "La sala", "en": "The room" } },
-      { "url": "/uploads/film-2.jpg" }
-    ]
-  }'
+While a link is empty, the site uses the matching template file in `content/` instead.
 
-curl -X POST http://localhost:3000/api/gallery \
-  -H "Authorization: Bearer $ADMIN_TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{ "url": "/uploads/wall.jpg", "alt": { "it": "Parete nord", "en": "North wall" } }'
-```
+**Editing:** change the sheet; the site shows the change within about 5–10 minutes (Google takes a few minutes to update a published tab, then the site refreshes its copy). Keep the first row (the column names) as it is. Rows are shown in the order of the sheet; blank rows are ignored.
 
-Notes:
+Text columns are in Italian; the same column with `_de` or `_en` at the end holds the German or English text. An empty German or English cell shows the Italian text. Prices are in euro (`300`, `7,50`). Photos are a link to an image file (it must open the image itself, not a page) or a file in `public/`, written as `/gallery/name.jpg`.
 
-- `slug` uses lowercase letters, digits and dashes, and must be unique. A duplicate returns 409.
-- The body is plain text. A blank line starts a new paragraph.
-- `publishedAt` is optional. A future date schedules the post.
-- If `coverUrl` is omitted, the first photo is used as the cover.
-- After a change, the page updates on the next visit or two. The first request may still serve the cached version while it refreshes.
+| Tab | Columns |
+|---|---|
+| `corsi` | `attivo` (`no` hides the course; empty or `sì` shows it), `nome`, `descrizione`, `istruttore`, `ruolo`, `foto`, `orari`, `prezzo`. Only `nome` is required; `orari` and `prezzo` are free text. Each card has a WhatsApp button that pre-fills the course name. |
+| `prezzi` | `tipo`, `nome`, `prezzo`, `nota`, `evidenziato`. `tipo` says what the row is: `card` is a ticket (`nota` is the small line under the price; `evidenziato` = `sì` makes it the dark card with the "Abbonati ora" button, linking to Golee); `voce` is a line in the list of the card above it; `riduzione` is a reduced price of the card above it (`nome` is who it is for, e.g. "5–14 anni"), and the card then shows a price list with its `nota` as the label of the main price (e.g. "Adulti"); `extra` is an add-on such as shoe rental, shown as a strip with a "+" under the cards. |
+| `eventi` | `data` (31/12/2026), `titolo`, `album` (the share link of the event's Google Photos album), `copertina` (optional cover photo). Events are shown newest first; a row without a date, a title or an album link is skipped. |
 
-### Photos
-
-Photos are stored as URLs:
-
-- **Local files:** put them in `public/uploads/` and reference them as `/uploads/name.jpg`.
-- **External hosts** (a CDN or object storage, for example): add the host to `images.remotePatterns` in `next.config.ts`.
-
-The sample content uses placeholder images from `picsum.photos`. Replace them with real photos of the gym.
-
-### Courses and plans
-
-Edit these directly in the database: the `courses` and `plans` tables. Text columns use the same `{"it": …, "de": …, "en": …}` JSON format. Prices are in cents (`5500` = €55). The page picks up changes within an hour, or immediately after a redeploy.
-
-- **Courses:** `instructor`, `instructor_role`, `image_url`, `schedule` and `price_label` are all optional. While every course has no schedule and no price, the section shows the "Corsi in arrivo!" badge. Each card has a WhatsApp button that pre-fills the course name.
-- **Plans:** rows follow `position`. `period` is the small line under the price (leave it empty to hide it), and `features` are the short lines under the name.
+If a link stops returning a CSV (for example the tab was unpublished), the build fails with a message naming the tab, rather than publishing an empty section. Rows the site cannot read are skipped and noted in the server log.
 
 ## Folder structure
 
@@ -159,38 +97,22 @@ Edit these directly in the database: the `courses` and `plans` tables. Text colu
     │   │   ├── page.tsx              # the single page
     │   │   ├── dictionaries.ts       # loads the UI text for a language
     │   │   └── dictionaries/         # it.json, de.json, en.json
-    │   ├── api/
-    │   │   ├── posts/route.ts        # GET list, POST create
-    │   │   ├── posts/[id]/route.ts   # GET one, PUT, DELETE
-    │   │   ├── gallery/route.ts      # GET list, POST add image
-    │   │   └── gallery/[id]/route.ts # DELETE
     │   ├── global-not-found.tsx      # 404 for unknown URLs
     │   └── globals.css               # Tailwind, palette, wall, signs, buttons, animations
     ├── components/
     │   ├── Navbar.tsx, Footer.tsx, Logo.tsx, icons.tsx
-    │   ├── wall/                     # Sign (section card), ClimbingRoute (holds + goat), CrashPad
+    │   ├── wall/                     # Sign (section card), WallPanels, ClimbingRoute (holds + goat), CrashPad
     │   ├── brand/                    # full logo with the halftone chiodo
     │   ├── goat/Goat.tsx             # the goat image
-    │   ├── sections/                 # Hero, Info, Posts, Courses, Plans, Gallery, Facts, Merch, Contacts
-    │   ├── PostCard.tsx, PostModal.tsx
-    │   ├── GalleryGrid.tsx
-    │   └── Lightbox.tsx              # shared full-screen photo viewer
+    │   └── sections/                 # Hero, Info, Courses, Plans, Gallery, Facts, Merch, Contacts
     ├── lib/
-    │   ├── db.ts                     # Postgres pool
-    │   ├── posts.ts, gallery.ts      # queries (cached reads + writes)
-    │   ├── info.ts                   # courses and plans
+    │   ├── sheets.ts                 # reads a tab of the spreadsheet (CSV) and its cells
+    │   ├── content.ts                # courses, prices and events from the sheet (cached)
     │   ├── i18n.ts                   # locales, fallback, Accept-Language matching
-    │   ├── site.ts                   # WhatsApp, socials, sponsors
-    │   ├── postViews.ts              # localized posts for the page
-    │   ├── auth.ts, validation.ts    # API token check and input validation
-    │   └── useUrlHash.ts             # opens posts from #post-<slug>
-    ├── db/
-    │   ├── schema.sql
-    │   └── seed.sql                  # sample content in 3 languages
+    │   ├── site.ts                   # WhatsApp, socials, sponsors, sheet links, merch switch
+    │   └── albums.ts                 # events as localized gallery cards
+    ├── content/                      # templates of the three tabs (and fallback while a link is empty)
     ├── public/brand/                 # goat and logo lettering (from the Canva design)
-    ├── scripts/
-    │   ├── dev.mjs                   # npm run dev: database + setup + next dev
-    │   └── db-setup.mjs              # npm run db:setup / db:reset
+    ├── scripts/logo-mask.mjs         # npm run logo:mask: the logo mask used by the hero board
     ├── types/index.ts
-    ├── proxy.ts                      # redirects / to the visitor's language
-    └── .env.example
+    └── proxy.ts                      # redirects / to the visitor's language

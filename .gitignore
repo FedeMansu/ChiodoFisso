@@ -8,7 +8,7 @@ node_modules/
 out/
 build/
 
-# variabili d'ambiente (contengono DATABASE_URL e segreti)
+# variabili d'ambiente
 .env
 .env.local
 .env.*.local
@@ -34,5 +34,3 @@ next-env.d.ts
 Thumbs.db
 .vscode/
 .idea/
-# database locale di sviluppo (npm run db)
-.pglite/

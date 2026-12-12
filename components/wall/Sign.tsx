@@ -1,11 +1,11 @@
 import type { CSSProperties, ReactNode } from "react";
 import { HOLD_SHAPES, HOLD_VIEWBOX } from "@/components/wall/holdShapes";
+import SignPanel from "@/components/wall/SignPanel";
 
 export type Side = "left" | "right";
 
 /**
- * A section of the page, drawn as a sign bolted to the climbing wall.
- * Signs alternate between the left and right side; the free strip of wall
+ * A section of the page, drawn as a white sheet taped to the wall (SignPanel). Signs alternate between the left and right side; the free strip of wall
  * next to each one is where ClimbingRoute places the holds (it reads
  * `data-sign` and `data-side`).
  */
@@ -35,16 +35,19 @@ export default function Sign({
       <div
         data-sign
         data-side={side}
-        className={`sign sign-in relative z-10 w-[calc(100%-4rem)] p-[var(--pad)] [--pad:1.25rem] sm:[--pad:2rem] md:w-[min(100%-15rem,52rem)] ${
+        className={`sign sign-in relative z-10 w-[calc(100%-4rem)] p-[var(--pad)] [--pad:1rem] sm:[--pad:2rem] md:w-[min(100%-15rem,52rem)] ${
           side === "right" ? "ml-auto" : ""
         }`}
         style={
           {
             "--tilt": side === "left" ? "-3deg" : "3deg",
             "--hang": side === "left" ? "25%" : "75%",
+            // The corner tape is the colour of the grade, like the tape under a boulder's start
+            "--sign-tape": tape,
           } as CSSProperties
         }
       >
+        <SignPanel />
         <header className="mb-6 flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
             <span className="tape tape-in" style={{ "--tape": tape, "--tape-ink": tapeInk } as CSSProperties}>

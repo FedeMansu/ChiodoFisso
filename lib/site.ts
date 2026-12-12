@@ -5,20 +5,63 @@ export const site = {
   town: "Tolmezzo",
 
   /** WhatsApp number in international format, digits only. */
-  whatsapp: "393387865786",
-  whatsappDisplay: "338 786 5786",
+  whatsapp: "393386768193",
+  whatsappDisplay: "338 676 8193",
 
-  /** Social handle from the design. Check that each profile URL is correct. */
-  socialHandle: "@chiodofissotolmezzo",
   social: [
-    { name: "Instagram", url: "https://www.instagram.com/chiodofissotolmezzo" },
-    { name: "Facebook", url: "https://www.facebook.com/chiodofissotolmezzo" },
-    { name: "TikTok", url: "https://www.tiktok.com/@chiodofissotolmezzo" },
+    { name: "Instagram", url: "https://www.instagram.com/chiodofisso_climbing/" },
+    { name: "Facebook", url: "https://www.facebook.com/associazionechiodofisso" },
   ],
 
-  mapsUrl: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Chiodo Fisso Tolmezzo"),
+  /** The club's management system (Golee), where members sign up for the membership. */
+  signupUrl: "https://golee.it/clubs/asd-chiodo-fisso",
 
-  sponsors: ["Farco", "Brazz", "FASI", "Megaintersport", "Primacassa"],
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Via Officina Elettrica 7, 33028 Tolmezzo UD"),
+
+  /**
+   * The content spreadsheet on Google Sheets: courses, prices and events (see README).
+   * Each tab's "Publish to web" link as CSV (https://docs.google.com/spreadsheets/d/e/.../pub?gid=...&single=true&output=csv).
+   * While a link is empty, the site uses the template in content/ (corsi.csv, prezzi.csv, eventi.csv).
+   */
+  sheets: {
+    corsi: "",
+    prezzi: "",
+    eventi: "",
+  },
+
+  /** Merch section and menu entry. Temporarily off: set to true to show it again. */
+  merch: false,
+
+  /**
+   * In the footer, each as its logo (in public/brand/sponsors/) linking to its site.
+   */
+  sponsors: [
+    {
+      name: "Il Farco",
+      logo: { src: "/brand/sponsors/farco.png", width: 700, height: 536 },
+      url: "https://ilfarco.it/",
+    },
+    {
+      name: "Brazz",
+      logo: { src: "/brand/sponsors/brazz-logo.png", width: 800, height: 513 },
+      url: "https://brazz.it/",
+    },
+    {
+      name: "FASI",
+      logo: { src: "/brand/sponsors/fasi.png", width: 378, height: 506 },
+      url: "https://www.federclimb.it/",
+    },
+    {
+      name: "Mega Intersport",
+      logo: { src: "/brand/sponsors/megaintersport.png", width: 900, height: 385 },
+      url: "https://www.megaintersport.it/",
+    },
+    {
+      name: "PrimaCassa",
+      logo: { src: "/brand/sponsors/primacassa.png", width: 1300, height: 160 },
+      url: "https://www.primacassafvg.it/filiali/tolmezzo/",
+    },
+  ],
 } as const;
 
 export function whatsappUrl(message?: string) {

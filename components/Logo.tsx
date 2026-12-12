@@ -1,11 +1,10 @@
 import Goat from "@/components/goat/Goat";
 
-/** Compact wordmark for the navbar and footer: the goat plus the name. */
+/** Compact mark for the navbar: the goat. The link around it carries the name (aria-label). */
 export default function Logo({ className = "" }: { className?: string }) {
   return (
-    <span className={`inline-flex items-center gap-2 ${className}`}>
-      <Goat className="h-9 w-9 shrink-0" sizes="36px" />
-      <span className="display text-base leading-none">Chiodo Fisso</span>
+    <span className={`inline-flex items-center ${className}`}>
+      <Goat className="h-10 w-10 shrink-0" sizes="40px" />
     </span>
   );
 }

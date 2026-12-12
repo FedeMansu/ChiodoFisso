@@ -2,11 +2,27 @@
 
 /*
  * Chiodo Fisso — "La parete"
- * The page is a bouldering wall: plywood-grey panels with a grid of bolt holes,
+ * The page is a bouldering wall: light speckled and OSB panels with T-nut holes,
  * content on signs bolted to it, and an orange route the goat climbs down.
  */
 :root {
-  --wall: #e6e1d9;
+  /* Climbing panels (see WallPanels): light speckled panels and OSB */
+  --wall: #f7f6f2;
+  --osb: #d9b67c;
+  /* OSB (wall panels, footer): big flat flakes one way (a) and the other (b), plus fibres; -v turned upright */
+  --osb-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.045' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='discrete' tableValues='0 0.55 0.15 0.85 0.3 1 0.05 0.65 0.4 0.9'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.29 0 0 0 0 0.12 0.3 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  --osb-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.045 0.013' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='discrete' tableValues='0.2 0.9 0 0.6 1 0.3 0.75 0.1 0.5'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.93 0 0 0 0 0.8 0.3 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  --osb-fine: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.3 0.7' numOctaves='1' seed='2' stitchTiles='stitch'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='discrete' tableValues='0 0 0.4 0 0.9 0 0.2'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.22 0 0 0 0 0.1 0.25 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  --osb-a-v: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.045 0.012' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='discrete' tableValues='0 0.55 0.15 0.85 0.3 1 0.05 0.65 0.4 0.9'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.29 0 0 0 0 0.12 0.3 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  --osb-b-v: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.013 0.045' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='discrete' tableValues='0.2 0.9 0 0.6 1 0.3 0.75 0.1 0.5'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.93 0 0 0 0 0.8 0.3 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  --osb-fine-v: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7 0.3' numOctaves='1' seed='2' stitchTiles='stitch'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='discrete' tableValues='0 0 0.4 0 0.9 0 0.2'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.22 0 0 0 0 0.1 0.25 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  /* T-nut holes, in a staggered grid like a real wall */
+  --tnut: radial-gradient(circle, rgb(22 22 26 / 0.55) 1.4px, rgb(22 22 26 / 0.12) 2.3px, transparent 2.9px);
+  /* Signs: white sheets taped to the wall */
+  --panel-white: #fffefb;
+  --speck-fine: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='1' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.43 0 0 0 0 0.41 7 0 0 0 -4.95'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  --speck-coarse: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.32' numOctaves='1' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.6 0 0 0 0 0.58 0 0 0 0 0.55 6 0 0 0 -4.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  --speck-cloud: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012' numOctaves='2' seed='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.6 0 0 0 0 0.58 0 0 0 0 0.55 0.2 0 0 0 -0.09'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
   --wall-shade: #d6cfc4;
   --ink: #16161a;
   --paper: #fffdf8;
@@ -42,20 +58,34 @@ html {
   scroll-padding-top: 5rem;
 }
 
+/* The wall: light speckled panels. Plywood panels and seams go on top (WallPanels) */
 body {
+  background-color: var(--wall);
+  background-image: var(--tnut), var(--tnut), var(--speck-fine), var(--speck-coarse), var(--speck-cloud);
+  background-size: 40px 40px, 40px 40px, 160px 160px, 240px 240px, 420px 420px;
+  background-position: 0 0, 20px 20px, 0 0, 0 0, 0 0;
   color: var(--ink);
   font-family: var(--font-sans);
-  /* The wall: bolt holes every 36px and faint panel seams */
-  background-color: var(--wall);
-  background-image:
-    radial-gradient(circle, rgb(22 22 26 / 0.18) 1.5px, transparent 2.2px),
-    linear-gradient(to bottom, rgb(22 22 26 / 0.07) 1px, transparent 1px),
-    linear-gradient(to right, rgb(22 22 26 / 0.05) 1px, transparent 1px);
-  background-size: 36px 36px, 100% 540px, 50% 100%;
-  background-position: 18px 18px, 0 0, 0 0;
 }
 
 @layer components {
+  /* OSB, like the strip above the gym's training board (the footer) */
+  .osb {
+    background-color: var(--osb);
+    background-image: var(--osb-b), var(--osb-a), var(--osb-fine);
+    background-size: 300px 300px, 300px 300px, 140px 140px;
+  }
+  /* An OSB panel on the wall (components/wall/WallPanels.tsx): with T-nut holes; -v has the chips upright */
+  .osb-panel {
+    background-color: var(--osb);
+    background-image: var(--tnut), var(--tnut), var(--osb-b), var(--osb-a), var(--osb-fine);
+    background-size: 40px 40px, 40px 40px, 300px 300px, 300px 300px, 140px 140px;
+    background-position: 0 0, 20px 20px, 0 0, 0 0, 0 0;
+  }
+  .osb-panel-v {
+    background-image: var(--tnut), var(--tnut), var(--osb-b-v), var(--osb-a-v), var(--osb-fine-v);
+  }
+
   /* Extra-wide black caps for headings, prices, labels */
   .display {
     font-weight: 900;
@@ -73,19 +103,45 @@ body {
     letter-spacing: 0.02em;
   }
 
-  /* A sign bolted to the wall: paper, ink outline, hard shadow and a bolt in each corner */
+  /*
+   * A sign is a white sheet taped to the wall, like the gym's boulder cards. Drawn by SignPanel,
+   * behind the content: the sheet (no outline, a soft shadow) and a strip of tape across each
+   * top corner, in the colour of the sign's grade.
+   */
   .sign {
     position: relative;
-    border: 2px solid var(--ink);
-    border-radius: 1.25rem;
-    box-shadow: 6px 6px 0 var(--ink);
-    background:
-      radial-gradient(circle, var(--bolt) 0 3.5px, var(--ink) 4px 5px, transparent 5.5px) 0 0 / 26px 26px no-repeat,
-      radial-gradient(circle, var(--bolt) 0 3.5px, var(--ink) 4px 5px, transparent 5.5px) 100% 0 / 26px 26px no-repeat,
-      radial-gradient(circle, var(--bolt) 0 3.5px, var(--ink) 4px 5px, transparent 5.5px) 0 100% / 26px 26px no-repeat,
-      radial-gradient(circle, var(--bolt) 0 3.5px, var(--ink) 4px 5px, transparent 5.5px) 100% 100% / 26px 26px no-repeat,
-      var(--sign-bg, var(--paper));
+    isolation: isolate;
   }
+  .sign-panel {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .sign-sheet {
+    position: absolute;
+    inset: 0;
+    background: var(--speck-fine) 0 0 / 160px 160px, var(--panel-white);
+    border-radius: 2px;
+    box-shadow:
+      0 1px 2px rgb(22 22 26 / 0.12),
+      0 10px 24px -6px rgb(22 22 26 / 0.28);
+  }
+  /* Tape: the sign's grade colour (--sign-tape, set by Sign; plain cloth tape without one),
+     a little see-through, woven, with torn ends */
+  .sign-tape {
+    position: absolute;
+    width: 4.25rem;
+    height: 1.3rem;
+    background:
+      repeating-linear-gradient(90deg, rgb(255 255 255 / 0.18) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(0deg, rgb(120 110 95 / 0.1) 0 1px, transparent 1px 3px),
+      color-mix(in srgb, var(--sign-tape, rgb(226 221 208)) 90%, transparent);
+    box-shadow: 0 1px 2px rgb(22 22 26 / 0.18);
+    clip-path: polygon(0 10%, 5% 0, 9% 8%, 91% 4%, 96% 0, 100% 12%, 97% 50%, 100% 88%, 94% 100%, 90% 93%, 7% 98%, 3% 100%, 0 86%, 3% 50%);
+  }
+  .sign-tape:nth-child(2) { top: -0.35rem; left: -1.1rem; rotate: -38deg; }
+  .sign-tape:nth-child(3) { top: -0.3rem; right: -1.1rem; rotate: 41deg; }
 
   /* Route tape, like the labels under the start hold of a boulder */
   .tape {
@@ -137,10 +193,9 @@ body {
     transform: translate(3px, 3px);
     box-shadow: 1px 1px 0 var(--ink);
   }
-  .btn-ink { --btn-bg: var(--ink); --btn-ink: var(--paper); box-shadow: 4px 4px 0 var(--orange); }
-  .btn-ink:hover { box-shadow: 5px 5px 0 var(--orange); }
-  .btn-ink:active { box-shadow: 1px 1px 0 var(--orange); }
   .btn-paper { --btn-bg: var(--paper); }
+  /* Every WhatsApp link is green */
+  .btn-whatsapp { --btn-bg: var(--green); --btn-ink: var(--ink); }
   .btn-sm { min-height: 2.5rem; padding: 0.45rem 1rem; font-size: 0.85rem; }
 
   /* Horizontal swipe rows (courses, posts) */
@@ -175,8 +230,10 @@ html:has(dialog[open]) {
 
 /* ---------- The route and the goat (components/wall/ClimbingRoute.tsx) ---------- */
 
-/* The goat faces left in the image; it is mirrored when it moves right */
+/* The goat faces left in the image; it is mirrored when it moves right,
+   around its front hooves (HOOF_X in ClimbingRoute) so they stay on the hold */
 .goat-face {
+  transform-origin: 42% 100%;
   transition: transform 0.18s ease;
 }
 .goat-face[data-face="right"] {
@@ -184,7 +241,7 @@ html:has(dialog[open]) {
 }
 /* Resting on a hold: breathing and looking around */
 .goat-rest {
-  transform-origin: 50% 100%;
+  transform-origin: 42% 100%;
   animation: goat-breathe 2.8s ease-in-out infinite;
 }
 .climber[data-moving="true"] .goat-rest {
@@ -224,6 +281,20 @@ html:has(dialog[open]) {
   animation: rise-in 0.6s ease-out both;
   animation-delay: var(--delay, 0.3s);
 }
+/* Hero board: the problem's LEDs switch on one after another */
+.board-led {
+  transform: translate(-50%, -50%);
+  background: var(--led);
+  /* ink ring so the lights read on the orange board */
+  box-shadow: 0 0 0 1.5px var(--ink), 0 0 8px 3px var(--led), 0 0 18px 5px color-mix(in srgb, var(--led) 50%, transparent);
+  animation: led-on 0.35s ease-out both;
+  animation-delay: var(--delay, 1s);
+}
+@keyframes led-on {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
+  to { opacity: 1; transform: translate(-50%, -50%); }
+}
+
 @keyframes logo-in {
   from { opacity: 0; transform: scale(0.6) rotate(-8deg); }
   to { opacity: 1; transform: none; }
@@ -328,4 +399,9 @@ html:has(dialog[open]) {
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* The hero logo, set into the board: a light shadow, like the holds' */
+.logo-shadow {
+  filter: drop-shadow(0 3px 4px rgb(22 22 26 / 0.3));
 }
