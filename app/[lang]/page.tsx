@@ -18,6 +18,11 @@ import { getAlbums } from "@/lib/albums";
 import { site } from "@/lib/site";
 import { getDictionary } from "./dictionaries";
 
+// Regenerated at most every 5 minutes, to pick up edits to the content spreadsheet.
+// (Not Cache Components / "use cache": Cloudflare Workers does not fully support them yet,
+// and the page hung there.)
+export const revalidate = 300;
+
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();

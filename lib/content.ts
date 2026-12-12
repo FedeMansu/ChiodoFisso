@@ -1,16 +1,13 @@
 import "server-only";
-import { cacheLife } from "next/cache";
 import { cents, isoDate, localized, readSheet, url, yes } from "@/lib/sheets";
 import type { Course, Event, Plan } from "@/types";
 
 // Courses, prices and events come from the content spreadsheet on Google Sheets (see README).
-// Each read is cached for a few minutes: an edit to the sheet shows on the site within about
-// 5–10 minutes (Google also takes a few minutes to update a published tab).
+// The page is regenerated at most every 5 minutes (revalidate in app/[lang]/page.tsx), and
+// Google takes a few minutes to update a published tab: an edit shows within about 5–10 minutes.
 
 /** The "corsi" tab: one course per row, in order. A row with "no" under "attivo" is hidden. */
 export async function getCourses(): Promise<Course[]> {
-  "use cache";
-  cacheLife("minutes");
   const rows = await readSheet("corsi");
   return rows.flatMap((row, i) => {
     const name = localized(row, "nome");
@@ -40,8 +37,6 @@ export async function getCourses(): Promise<Course[]> {
  * - extra: an add-on such as shoe rental, shown as a strip under the cards
  */
 export async function getPlans(): Promise<Plan[]> {
-  "use cache";
-  cacheLife("minutes");
   const rows = await readSheet("prezzi");
   const plans: Plan[] = [];
 
@@ -76,8 +71,6 @@ export async function getPlans(): Promise<Plan[]> {
 
 /** The "eventi" tab: events with a date and a Google Photos album link, newest first. */
 export async function getEvents(): Promise<Event[]> {
-  "use cache";
-  cacheLife("minutes");
   const rows = await readSheet("eventi");
   return rows
     .flatMap((row, i) => {

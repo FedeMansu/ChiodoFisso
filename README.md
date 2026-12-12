@@ -29,7 +29,7 @@ As you scroll, the goat climbs down the route so it stays a little below the mid
 
 Other animations: the hero logo bounces in, signs swing into place as if just hung, holds and tape labels pop on, rows rise, prices pop, and buttons press in when tapped. Scroll-driven effects use CSS scroll-driven animations; in browsers without support the content is simply shown. All animations are turned off for visitors who have *reduce motion* enabled.
 
-Built with Next.js 16 (App Router, Cache Components), React 19 and Tailwind CSS v4. There is no database: courses, prices and events are read from a Google Sheets spreadsheet, and event photos stay on Google Photos.
+Built with Next.js 16 (App Router), React 19 and Tailwind CSS v4. There is no database: courses, prices and events are read from a Google Sheets spreadsheet, and event photos stay on Google Photos.
 
 ## Getting started
 

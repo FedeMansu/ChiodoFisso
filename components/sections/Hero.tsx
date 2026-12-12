@@ -57,10 +57,11 @@ const SET = [
 const SET_COLORS: Record<string, string> = { b: "#d9420c", c: "#ffa476" };
 const START_COLOR = "#3f6fd8";
 
-// The goat's start holds, [column, row], bottom centre (bottom first: the LEDs come on in this order)
+// The goat's start holds, [column, row], bottom right, towards the free side of the first
+// sign (bottom first: the LEDs come on in this order)
 const STARTS: [number, number][] = [
-  [4, 1],
-  [6, 3],
+  [8, 1],
+  [9, 3],
 ];
 
 const rand = (n: number) => {

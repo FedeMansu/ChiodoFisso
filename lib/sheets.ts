@@ -23,7 +23,7 @@ export async function readSheet(name: SheetName): Promise<Row[]> {
   const url = site.sheets[name];
   let text: string;
   if (url) {
-    const response = await fetch(url, { redirect: "follow" });
+    const response = await fetch(url, { redirect: "follow", next: { revalidate: 300 } });
     const type = response.headers.get("content-type") ?? "";
     if (!response.ok || !type.includes("text/csv")) {
       throw new Error(

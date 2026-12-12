@@ -10,8 +10,6 @@ const nextConfig: NextConfig = {
     // The root layout lives under app/[lang], so unmatched URLs use app/global-not-found.tsx
     globalNotFound: true,
   },
-  cacheComponents: true,
-  partialPrefetching: true,
   turbopack: {
     rules: {
       // The sheet templates in content/ are imported as text, so they are part of the bundle
