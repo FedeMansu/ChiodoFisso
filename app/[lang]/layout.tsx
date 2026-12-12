@@ -43,8 +43,11 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   if (!hasLocale(lang)) notFound();
 
   return (
+    // data-scroll-behavior: smooth scrolling is for the menu links only, not for Next's
+    // own scrolling when navigating (otherwise the page visibly slides through the wall)
     <html
       lang={lang}
+      data-scroll-behavior="smooth"
       className={`${archivo.variable} h-full scroll-smooth antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>

@@ -1,7 +1,7 @@
 import type { Dictionary } from "@/app/[lang]/dictionaries";
 import Sign, { type Side } from "@/components/wall/Sign";
 
-const TILES = ["bg-sun", "bg-pink", "bg-teal", "bg-violet text-paper"];
+const TILES = ["bg-sun", "bg-pink", "bg-teal", "bg-violet"];
 
 /**
  * The gym in numbers: Moonboard, number of boulders, square metres, distance from Udine.

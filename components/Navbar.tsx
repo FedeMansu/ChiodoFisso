@@ -45,8 +45,10 @@ function LanguageSwitcher({ lang, label }: { lang: Locale; label: string }) {
     <ul aria-label={label} className="flex gap-1">
       {locales.map((locale) => (
         <li key={locale}>
+          {/* Same page in another language: stay at the same point instead of going back to the top */}
           <Link
             href={`/${locale}`}
+            scroll={false}
             hrefLang={locale}
             lang={locale}
             title={localeNames[locale]}
