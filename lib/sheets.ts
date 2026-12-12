@@ -2,40 +2,51 @@ import "server-only";
 import corsi from "@/content/corsi.csv";
 import eventi from "@/content/eventi.csv";
 import prezzi from "@/content/prezzi.csv";
+import { cached } from "@/lib/cache";
 import type { Localized } from "@/lib/i18n";
-import { site } from "@/lib/site";
+import { sheetLinks } from "@/lib/sheetLinks";
 
 /** One row of a tab, keyed by the column names in its first row. */
 export type Row = Record<string, string>;
 
-export type SheetName = keyof typeof site.sheets;
+export type SheetName = keyof typeof sheetLinks;
 
 /** The templates in content/, built into the code (see the *.csv rule in next.config.ts). */
 const templates: Record<SheetName, string> = { corsi, prezzi, eventi };
 
 /**
  * Reads one tab of the content spreadsheet: from its "Publish to web" CSV link in
- * `site.sheets`, or, while that link is empty, from the template in /content.
- * Blank rows are skipped. Throws if the link does not return a CSV, so a build never
- * publishes an empty section by mistake.
+ * `lib/sheetLinks.ts`, or, while that link is empty, from the template in /content.
+ * Blank rows are skipped.
+ *
+ * A downloaded tab is reused for 5 minutes (lib/cache.ts), so visits do not wait for Google.
+ * If Google does not answer, the last good copy is used; with none, the build fails (so a
+ * broken link is noticed before going live) and a running site falls back to the template.
  */
 export async function readSheet(name: SheetName): Promise<Row[]> {
-  const url = site.sheets[name];
-  let text: string;
+  const url = sheetLinks[name];
+  let text = templates[name];
   if (url) {
-    const response = await fetch(url, { redirect: "follow", next: { revalidate: 300 } });
-    const type = response.headers.get("content-type") ?? "";
-    if (!response.ok || !type.includes("text/csv")) {
-      throw new Error(
-        `The "${name}" sheet did not return a CSV (HTTP ${response.status}, ${type || "no content type"}). ` +
-          `Check that the tab is published to the web as CSV and that its link in lib/site.ts is correct.`,
-      );
+    try {
+      text = await cached(`sheet ${name} ${url}`, { fresh: 5 * 60, keep: 7 * 24 * 60 * 60 }, () => download(name, url));
+    } catch (error) {
+      if (process.env.NEXT_PHASE === "phase-production-build") throw error;
+      console.error(`${String(error)} Showing the template in content/${name}.csv instead.`);
     }
-    text = await response.text();
-  } else {
-    text = templates[name];
   }
   return toRows(parseCsv(text));
+}
+
+async function download(name: SheetName, url: string): Promise<string> {
+  const response = await fetch(url, { redirect: "follow", signal: AbortSignal.timeout(8000) });
+  const type = response.headers.get("content-type") ?? "";
+  if (!response.ok || !type.includes("text/csv")) {
+    throw new Error(
+      `The "${name}" sheet did not return a CSV (HTTP ${response.status}, ${type || "no content type"}). ` +
+        `Check that the tab is published to the web as CSV and that its link in lib/sheetLinks.ts is correct.`,
+    );
+  }
+  return response.text();
 }
 
 /** Splits CSV text into cells (RFC 4180: quoted cells may hold commas, quotes and line breaks). */

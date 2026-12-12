@@ -50,7 +50,7 @@ export default async function Courses({
                         alt=""
                         fill
                         sizes="(min-width: 1024px) 16rem, (min-width: 640px) 45vw, 80vw"
-                        className="object-cover mix-blend-multiply grayscale"
+                        className="object-cover"
                       />
                     )}
                     <h3 className="display-narrow absolute bottom-3 left-3 right-3 break-words text-xl font-black leading-none text-paper hyphens-auto sm:text-2xl [text-shadow:2px_2px_0_var(--ink)]">

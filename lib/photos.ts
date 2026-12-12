@@ -1,4 +1,5 @@
 import "server-only";
+import { cached } from "@/lib/cache";
 
 // Photos in the sheet may be Google Photos share links, which open a page rather than the image.
 // For those, the page is read once to find the image's own address (lh3.googleusercontent.com),
@@ -7,39 +8,35 @@ import "server-only";
 
 const GOOGLE_PHOTOS = /^https:\/\/(photos\.google\.com|photos\.app\.goo\.gl)\//;
 
-/** Results kept in memory: found images for 6 hours, failures for 10 minutes (then retried). */
-const found = new Map<string, { image: string | null; until: number }>();
-const HOURS_6 = 6 * 60 * 60 * 1000;
+/** Links whose image could not be found, retried after 10 minutes (each try downloads ~1 MB). */
+const failed = new Map<string, number>();
 const MINUTES_10 = 10 * 60 * 1000;
 
 /**
  * The photo to show for a link from the sheet: other links and /public paths unchanged,
  * a Google Photos link as its image `width` pixels wide (null if it cannot be found).
+ * A found image is reused for 6 hours, and its last good address kept for 30 days (lib/cache.ts).
  */
 export async function photo(link: string | null, width: number): Promise<string | null> {
   if (!link || !GOOGLE_PHOTOS.test(link)) return link;
+  if ((failed.get(link) ?? 0) > Date.now()) return null;
 
-  const key = `${link} ${width}`;
-  const cached = found.get(key);
-  if (cached && cached.until > Date.now()) return cached.image;
-
-  let image: string | null = null;
   try {
-    const response = await fetch(link, {
-      redirect: "follow",
-      signal: AbortSignal.timeout(5000),
-      next: { revalidate: HOURS_6 / 1000 },
-    });
-    if (response.ok) {
-      const base = imageIn(await response.text(), response.url || link);
-      image = base ? `${base}=w${width}` : null;
-    }
-  } catch {
-    // network error or timeout: treated as not found
+    const base = await cached(`photo ${link}`, { fresh: 6 * 60 * 60, keep: 30 * 24 * 60 * 60 }, () => find(link));
+    return `${base}=w${width}`;
+  } catch (error) {
+    console.warn(`No image found for the Google Photos link ${link} (${String(error)})`);
+    failed.set(link, Date.now() + MINUTES_10);
+    return null;
   }
-  if (!image) console.warn(`No image found for the Google Photos link ${link}`);
+}
 
-  found.set(key, { image, until: Date.now() + (image ? HOURS_6 : MINUTES_10) });
+/** Downloads a Google Photos page and returns its image's address. */
+async function find(link: string): Promise<string> {
+  const response = await fetch(link, { redirect: "follow", signal: AbortSignal.timeout(5000) });
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  const image = imageIn(await response.text(), response.url || link);
+  if (!image) throw new Error("no image in the page");
   return image;
 }
 

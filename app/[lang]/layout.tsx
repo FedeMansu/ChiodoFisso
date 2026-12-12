@@ -9,7 +9,8 @@ import "../globals.css";
 // extra-wide black caps (the "wdth" axis) for headings
 const archivo = Archivo({
   variable: "--font-archivo",
-  subsets: ["latin", "latin-ext"],
+  // Latin covers Italian, German and English (à, ü, ß, €, –): no need for the extended set (~85 KB)
+  subsets: ["latin"],
   axes: ["wdth"],
 });
 

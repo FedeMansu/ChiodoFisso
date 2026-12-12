@@ -4,7 +4,7 @@ import Sign, { type Side } from "@/components/wall/Sign";
 const TILES = ["bg-sun", "bg-pink", "bg-teal", "bg-violet text-paper"];
 
 /**
- * The gym in numbers: Moonboard, number of boulders, square metres.
+ * The gym in numbers: Moonboard, number of boulders, square metres, distance from Udine.
  * One tile per row while the sign is narrow (two columns are too narrow for words like
  * "Kletterwand"), a 2-column grid once the sign is 36rem wide, with the headline fact
  * spanning it. Text is centred.

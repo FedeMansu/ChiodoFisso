@@ -55,7 +55,7 @@ Opening hours, the gym in numbers (`facts`), merch, contacts and all UI labels l
 These are the same in every language: the WhatsApp number, social profiles, the Google Maps link, the sponsors (each needs a `logo` in `public/brand/sponsors/`, taken from its official site, and the `url` of its site; the footer sizes wide and tall logos so they look equally big), and the `merch` switch (set it to `true` to show the merch section and its menu entry again).
 
 > **Before going live:**
-> - Create the **content spreadsheet** and put its links in `lib/site.ts` (see below).
+> - Create the **content spreadsheet** and put its links in `lib/sheetLinks.ts` (see below).
 > - Replace the **placeholder photos** of the courses and the event covers, and the placeholder album links.
 
 ### Brand assets (`public/brand/`)
@@ -72,7 +72,7 @@ These live in one Google Sheets spreadsheet with three tabs, **corsi**, **prezzi
 
 1. Create a spreadsheet in Google Sheets and import the three templates in [content/](content/) (*File → Import → Upload*, choose *Insert new sheet(s)*), one tab per file. Name the tabs `corsi`, `prezzi` and `eventi`. They already hold the current content.
 2. *File → Share → Publish to web*: choose a tab, choose *Comma-separated values (.csv)*, publish and copy the link. Do it for each of the three tabs.
-3. Paste the three links into `sheets` in [lib/site.ts](lib/site.ts) and deploy.
+3. Paste the three links into [lib/sheetLinks.ts](lib/sheetLinks.ts) and deploy. (They are kept out of `lib/site.ts`, which also goes to the browser.)
 
 While a link is empty, the site uses the matching template file in `content/` instead.
 
@@ -106,10 +106,14 @@ If a link stops returning a CSV (for example the tab was unpublished), the build
     │   ├── goat/Goat.tsx             # the goat image
     │   └── sections/                 # Hero, Info, Courses, Plans, Gallery, Facts, Merch, Contacts
     ├── lib/
+    │   ├── sheetLinks.ts             # the spreadsheet's published links (server only)
     │   ├── sheets.ts                 # reads a tab of the spreadsheet (CSV) and its cells
+    │   ├── cache.ts                  # keeps what is downloaded from Google (memory + Cloudflare cache)
+    │   ├── photos.ts                 # Google Photos links -> their image
+    │   ├── images.ts                 # which photos go through the image optimizer
     │   ├── content.ts                # courses, prices and events from the sheet (cached)
     │   ├── i18n.ts                   # locales, fallback, Accept-Language matching
-    │   ├── site.ts                   # WhatsApp, socials, sponsors, sheet links, merch switch
+    │   ├── site.ts                   # WhatsApp, socials, sponsors, merch switch
     │   └── albums.ts                 # events as localized gallery cards
     ├── content/                      # templates of the three tabs (and fallback while a link is empty)
     ├── public/brand/                 # goat and logo lettering (from the Canva design)

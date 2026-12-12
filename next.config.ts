@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
     globalNotFound: true,
   },
   images: {
+    // AVIF first (about a third lighter than WebP), WebP for browsers without it
+    formats: ["image/avif", "image/webp"],
     // Google Photos images (see lib/photos.ts) are fetched and resized by the server
     remotePatterns: [new URL("https://lh3.googleusercontent.com/**")],
   },
