@@ -1,4 +1,5 @@
 import "server-only";
+import { photo } from "@/lib/photos";
 import { cents, isoDate, localized, readSheet, url, yes } from "@/lib/sheets";
 import type { Course, Event, Plan } from "@/types";
 
@@ -9,7 +10,7 @@ import type { Course, Event, Plan } from "@/types";
 /** The "corsi" tab: one course per row, in order. A row with "no" under "attivo" is hidden. */
 export async function getCourses(): Promise<Course[]> {
   const rows = await readSheet("corsi");
-  return rows.flatMap((row, i) => {
+  const courses = rows.flatMap((row, i) => {
     const name = localized(row, "nome");
     if (!name || (row.attivo && !yes(row.attivo))) return [];
     return [
@@ -25,6 +26,8 @@ export async function getCourses(): Promise<Course[]> {
       },
     ];
   });
+  // Google Photos links become their image (cards are at most ~400px wide, so 800 for sharp screens)
+  return Promise.all(courses.map(async (course) => ({ ...course, imageUrl: await photo(course.imageUrl, 800) })));
 }
 
 /**
@@ -72,7 +75,7 @@ export async function getPlans(): Promise<Plan[]> {
 /** The "eventi" tab: events with a date and a Google Photos album link, newest first. */
 export async function getEvents(): Promise<Event[]> {
   const rows = await readSheet("eventi");
-  return rows
+  const events = rows
     .flatMap((row, i) => {
       const title = localized(row, "titolo");
       const date = isoDate(row.data);
@@ -84,4 +87,6 @@ export async function getEvents(): Promise<Event[]> {
       return [{ id: i, title, date, albumUrl, coverUrl: url(row.copertina) }];
     })
     .sort((a, b) => b.date.localeCompare(a.date));
+  // A Google Photos link as cover becomes its image
+  return Promise.all(events.map(async (event) => ({ ...event, coverUrl: await photo(event.coverUrl, 1200) })));
 }

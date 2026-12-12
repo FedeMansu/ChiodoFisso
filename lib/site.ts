@@ -24,7 +24,8 @@ export const site = {
    * While a link is empty, the site uses the template in content/ (corsi.csv, prezzi.csv, eventi.csv).
    */
   sheets: {
-    corsi: "",
+    corsi:
+      "https://docs.google.com/spreadsheets/d/e/2PACX-1vTdrG3AX82cc1errKR4HdS1z77ISNPdBHHZD1g5_z5Ie-wtysJQ6F3Tld1Q_pHN-IFcU-pBCjkL17hv/pub?gid=1922743949&single=true&output=csv",
     prezzi: "",
     eventi: "",
   },

@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
 import { ArrowIcon } from "@/components/icons";
 import Sign, { type Side } from "@/components/wall/Sign";
+import { optimizable } from "@/lib/images";
 import type { AlbumView } from "@/types";
 
 /**
@@ -30,8 +31,7 @@ export default function Gallery({ dict, albums, side }: { dict: Dictionary["gall
                       alt=""
                       fill
                       sizes="(min-width: 1024px) 24rem, (min-width: 640px) 45vw, 85vw"
-                      // Links from the sheet can point anywhere: only files in /public are optimized
-                      unoptimized={!album.coverUrl.startsWith("/")}
+                      unoptimized={!optimizable(album.coverUrl)}
                       className="object-cover"
                     />
                   </span>

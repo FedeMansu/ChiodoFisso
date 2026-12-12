@@ -10,6 +10,10 @@ const nextConfig: NextConfig = {
     // The root layout lives under app/[lang], so unmatched URLs use app/global-not-found.tsx
     globalNotFound: true,
   },
+  images: {
+    // Google Photos images (see lib/photos.ts) are fetched and resized by the server
+    remotePatterns: [new URL("https://lh3.googleusercontent.com/**")],
+  },
   turbopack: {
     rules: {
       // The sheet templates in content/ are imported as text, so they are part of the bundle

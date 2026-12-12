@@ -2,8 +2,9 @@ import Image from "next/image";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
 import { WhatsAppIcon } from "@/components/icons";
 import Sign, { type Side } from "@/components/wall/Sign";
-import { format, pick, type Locale } from "@/lib/i18n";
 import { getCourses } from "@/lib/content";
+import { format, pick, type Locale } from "@/lib/i18n";
+import { optimizable } from "@/lib/images";
 import { whatsappUrl } from "@/lib/site";
 
 const ACCENTS = ["var(--sun)", "var(--pink)", "var(--teal)", "var(--green)"];
@@ -45,8 +46,7 @@ export default async function Courses({
                     {course.imageUrl && (
                       <Image
                         src={course.imageUrl}
-                        // Links from the sheet can point anywhere: only files in /public are optimized
-                        unoptimized={!course.imageUrl.startsWith("/")}
+                        unoptimized={!optimizable(course.imageUrl)}
                         alt=""
                         fill
                         sizes="(min-width: 1024px) 16rem, (min-width: 640px) 45vw, 80vw"

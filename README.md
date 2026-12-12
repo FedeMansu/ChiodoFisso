@@ -78,7 +78,7 @@ While a link is empty, the site uses the matching template file in `content/` in
 
 **Editing:** change the sheet; the site shows the change within about 5–10 minutes (Google takes a few minutes to update a published tab, then the site refreshes its copy). Keep the first row (the column names) as it is. Rows are shown in the order of the sheet; blank rows are ignored.
 
-Text columns are in Italian; the same column with `_de` or `_en` at the end holds the German or English text. An empty German or English cell shows the Italian text. Prices are in euro (`300`, `7,50`). Photos are a link to an image file (it must open the image itself, not a page) or a file in `public/`, written as `/gallery/name.jpg`.
+Text columns are in Italian; the same column with `_de` or `_en` at the end holds the German or English text. An empty German or English cell shows the Italian text. Prices are in euro (`300`, `7,50`). Photos are a link to an image file (it must open the image itself, not a page) or a file in `public/`, written as `/gallery/name.jpg`. A Google Photos link to a single photo also works (open the photo in a shared album and copy the address): the site finds the image behind it. Google does not document this, so if a Google Photos photo stops showing, use a direct link or a file in `public/` instead.
 
 | Tab | Columns |
 |---|---|
