@@ -132,8 +132,8 @@ export function isoDate(value: string | undefined): string | null {
   return !Number.isNaN(parsed.getTime()) && parsed.toISOString().startsWith(date) ? date : null;
 }
 
-/** A link or a path in /public, or null. */
+/** An http(s) link or a path in /public, or null (so no javascript: links or //other-site paths). */
 export function url(value: string | undefined): string | null {
   const text = (value ?? "").trim();
-  return /^(https?:\/\/|\/)/.test(text) ? text : null;
+  return /^(https?:\/\/|\/(?!\/))/.test(text) ? text : null;
 }

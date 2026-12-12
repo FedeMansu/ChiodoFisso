@@ -27,7 +27,7 @@ export const site = {
     corsi:
       "https://docs.google.com/spreadsheets/d/e/2PACX-1vTdrG3AX82cc1errKR4HdS1z77ISNPdBHHZD1g5_z5Ie-wtysJQ6F3Tld1Q_pHN-IFcU-pBCjkL17hv/pub?gid=1922743949&single=true&output=csv",
     prezzi: "",
-    eventi: "",
+    eventi: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTA3siAVNa0PYNFpS2DYCqa6qEkiDofwyHrkn20HtLA5w9FttPbVipewvxiGZ-vy-RfLVLM1twpmvE-/pub?gid=1357096295&single=true&output=csv",
   },
 
   /** Merch section and menu entry. Temporarily off: set to true to show it again. */
