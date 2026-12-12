@@ -14,6 +14,9 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   turbopack: {
     rules: {
+      // The sheet templates in content/ are imported as text, so they are part of the bundle
+      // (hosts such as Cloudflare Workers have no project files to read at runtime)
+      "*.csv": { type: "text" },
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],
         as: "*.css",

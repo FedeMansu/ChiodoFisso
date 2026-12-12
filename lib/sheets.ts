@@ -1,6 +1,7 @@
 import "server-only";
-import { readFile } from "node:fs/promises";
-import path from "node:path";
+import corsi from "@/content/corsi.csv";
+import eventi from "@/content/eventi.csv";
+import prezzi from "@/content/prezzi.csv";
 import type { Localized } from "@/lib/i18n";
 import { site } from "@/lib/site";
 
@@ -8,6 +9,9 @@ import { site } from "@/lib/site";
 export type Row = Record<string, string>;
 
 export type SheetName = keyof typeof site.sheets;
+
+/** The templates in content/, built into the code (see the *.csv rule in next.config.ts). */
+const templates: Record<SheetName, string> = { corsi, prezzi, eventi };
 
 /**
  * Reads one tab of the content spreadsheet: from its "Publish to web" CSV link in
@@ -29,7 +33,7 @@ export async function readSheet(name: SheetName): Promise<Row[]> {
     }
     text = await response.text();
   } else {
-    text = await readFile(path.join(process.cwd(), "content", `${name}.csv`), "utf8");
+    text = templates[name];
   }
   return toRows(parseCsv(text));
 }
