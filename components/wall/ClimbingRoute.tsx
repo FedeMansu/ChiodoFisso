@@ -380,7 +380,7 @@ export default function ClimbingRoute() {
         ref={climberRef}
         aria-hidden="true"
         data-ready="false"
-        className="climber absolute left-0 top-0 z-20 w-[5.5rem] origin-[42%_100%] opacity-0 transition-opacity duration-500 data-[ready=true]:opacity-100 sm:w-[6.5rem] lg:w-[7.5rem]"
+        className="climber absolute left-0 top-0 z-20 w-20 origin-[42%_100%] opacity-0 transition-opacity duration-500 data-[ready=true]:opacity-100 sm:w-[6.5rem] lg:w-[7.5rem]"
       >
         <button
           type="button"

@@ -1,5 +1,7 @@
 import Image from "next/image";
+import { Suspense } from "react";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
+import CardsPlaceholder from "@/components/CardsPlaceholder";
 import { WhatsAppIcon } from "@/components/icons";
 import Sign, { type Side } from "@/components/wall/Sign";
 import { getCourses } from "@/lib/content";
@@ -9,24 +11,28 @@ import { whatsappUrl } from "@/lib/site";
 
 const ACCENTS = ["var(--sun)", "var(--pink)", "var(--teal)", "var(--green)"];
 
-/** Courses as cards (stacked on phones, swipeable from sm up), each with a WhatsApp button that names the course. */
-export default async function Courses({
-  lang,
-  dict,
-  side,
-}: {
-  lang: Locale;
-  dict: Dictionary["courses"];
-  side: Side;
-}) {
+/**
+ * Courses as cards (stacked on phones, swipeable from sm up), each with a WhatsApp button that
+ * names the course. The sign shows at once; the cards follow when the courses have come from the
+ * spreadsheet.
+ */
+export default function Courses({ lang, dict, side }: { lang: Locale; dict: Dictionary["courses"]; side: Side }) {
+  return (
+    <Sign id="courses" side={side} title={dict.title}>
+      <Suspense fallback={<CardsPlaceholder count={2} className="swipe" cardClassName={`${CARD_WIDTH} h-80 sm:h-96`} />}>
+        <CourseList lang={lang} dict={dict} />
+      </Suspense>
+    </Sign>
+  );
+}
+
+const CARD_WIDTH = "sm:w-[46%] lg:w-[31%]";
+
+async function CourseList({ lang, dict }: { lang: Locale; dict: Dictionary["courses"] }) {
   const courses = await getCourses();
 
   return (
-    <Sign
-      id="courses"
-      side={side}
-      title={dict.title}
-    >
+    <>
       {courses.length === 0 ? (
         <p className="display text-xl">{dict.empty}</p>
       ) : (
@@ -34,10 +40,10 @@ export default async function Courses({
           {courses.map((course, i) => {
             const name = pick(course.name, lang);
             return (
-              <li key={course.id} className="sm:w-[46%] lg:w-[31%]">
+              <li key={course.id} className={CARD_WIDTH}>
                 <article className="flex h-full flex-col overflow-hidden rounded-xl border-2 border-ink bg-paper">
                   <div
-                    className="relative aspect-[5/4] border-b-2 border-ink"
+                    className="relative aspect-[16/10] border-b-2 border-ink sm:aspect-[5/4]"
                     style={{ background: ACCENTS[i % ACCENTS.length] }}
                   >
                     {course.imageUrl && (
@@ -54,7 +60,7 @@ export default async function Courses({
                       {name}
                     </h3>
                   </div>
-                  <div className="flex flex-1 flex-col p-4">
+                  <div className="flex flex-1 flex-col p-3 sm:p-4">
                     {course.description && <p className="break-words font-semibold hyphens-auto">{pick(course.description, lang)}</p>}
                     {(course.schedule || course.priceLabel) && (
                       <p className="mt-2 text-sm text-muted">
@@ -86,6 +92,6 @@ export default async function Courses({
           })}
         </ul>
       )}
-    </Sign>
+    </>
   );
 }

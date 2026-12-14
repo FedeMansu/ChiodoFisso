@@ -1,4 +1,6 @@
+import { Suspense } from "react";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
+import CardsPlaceholder from "@/components/CardsPlaceholder";
 import { ArrowIcon } from "@/components/icons";
 import { intlLocale, pick, type Locale } from "@/lib/i18n";
 import { getPlans } from "@/lib/content";
@@ -18,25 +20,32 @@ function formatPrice(cents: number, lang: Locale) {
  * prices (tiers) shows them as a price list; add-ons (shoe rental) are small lines at the bottom of their card.
  * The highlighted plan (the yearly membership) has a button to sign up online (Golee).
  * Shown inside the hours sign (see Hours), with its own anchor for the "Abbonamenti" menu link.
+ * The title shows at once; the cards follow when the prices have come from the spreadsheet.
  */
-export default async function Plans({ lang, dict }: { lang: Locale; dict: Dictionary["plans"] }) {
-  const plans = await getPlans();
-
+export default function Plans({ lang, dict }: { lang: Locale; dict: Dictionary["plans"] }) {
   return (
     <section id="plans" aria-labelledby="plans-title" className="mt-10">
       <h3 id="plans-title" className="display mb-4 text-[clamp(1.3rem,4.6vw,2rem)]">
         {dict.title}
       </h3>
-      {plans.length === 0 ? (
-        <p className="display text-xl">{dict.empty}</p>
-      ) : (
-        <ul className="grid gap-4 sm:grid-cols-[repeat(auto-fit,minmax(14rem,1fr))]">
-          {plans.map((plan) => (
-            <PlanCard key={plan.id} plan={plan} lang={lang} signup={dict.signup} />
-          ))}
-        </ul>
-      )}
+      <Suspense fallback={<CardsPlaceholder count={2} className={GRID} cardClassName="h-72" />}>
+        <PlanList lang={lang} dict={dict} />
+      </Suspense>
     </section>
+  );
+}
+
+const GRID = "grid gap-4 sm:grid-cols-[repeat(auto-fit,minmax(14rem,1fr))]";
+
+async function PlanList({ lang, dict }: { lang: Locale; dict: Dictionary["plans"] }) {
+  const plans = await getPlans();
+  if (plans.length === 0) return <p className="display text-xl">{dict.empty}</p>;
+  return (
+    <ul className={GRID}>
+      {plans.map((plan) => (
+        <PlanCard key={plan.id} plan={plan} lang={lang} signup={dict.signup} />
+      ))}
+    </ul>
   );
 }
 
