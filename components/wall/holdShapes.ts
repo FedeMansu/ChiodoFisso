@@ -1,6 +1,6 @@
 /**
  * Outlines of the climbing holds, in a 40×32 box centred on 0,0
- * (viewBox "-20 -16 40 32"). Used by the route, the tape labels and the menu.
+ * (viewBox "-20 -16 40 32"). Used by the route, the hero board and the menu.
  */
 export const HOLD_VIEWBOX = "-20 -16 40 32";
 

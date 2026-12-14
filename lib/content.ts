@@ -37,7 +37,7 @@ export async function getCourses(): Promise<Course[]> {
  * - voce: a line in the list of the card above
  * - riduzione: a reduced price of the card above (nome = who, e.g. "5–14 anni"); the card then
  *   shows a price list, with its nota as the label of the main price
- * - extra: an add-on such as shoe rental, shown as a strip under the cards
+ * - extra: an add-on of the card above, such as shoe rental, shown as a small line at its bottom
  */
 export async function getPlans(): Promise<Plan[]> {
   const rows = await readSheet("prezzi");
@@ -47,10 +47,10 @@ export async function getPlans(): Promise<Plan[]> {
     const kind = (row.tipo ?? "").toLowerCase();
     const name = localized(row, "nome");
     const price = cents(row.prezzo);
-    const current = plans.findLast((plan) => !plan.addon);
+    const current = plans.at(-1);
     if (!name) continue;
 
-    if ((kind === "card" || kind === "extra") && price !== null) {
+    if (kind === "card" && price !== null) {
       plans.push({
         id: i,
         name,
@@ -58,13 +58,15 @@ export async function getPlans(): Promise<Plan[]> {
         period: localized(row, "nota") ?? { it: "" },
         features: [],
         tiers: [],
-        highlighted: kind === "card" && yes(row.evidenziato),
-        addon: kind === "extra",
+        extras: [],
+        highlighted: yes(row.evidenziato),
       });
     } else if (kind === "voce" && current) {
       current.features.push(name);
     } else if (kind === "riduzione" && current && price !== null) {
       current.tiers.push({ label: name, priceCents: price });
+    } else if (kind === "extra" && current && price !== null) {
+      current.extras.push({ label: name, priceCents: price });
     } else {
       console.warn(`Prezzi sheet, row ${i + 2}: skipped (tipo "${row.tipo}", prezzo "${row.prezzo}")`);
     }

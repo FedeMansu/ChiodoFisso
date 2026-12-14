@@ -26,7 +26,7 @@ function TShirt({ alt }: { alt: string }) {
 
 export default function Merch({ dict, side }: { dict: Dictionary["merch"]; side: Side }) {
   return (
-    <Sign id="merch" side={side} grade="7b" tape="var(--pink)" title={dict.title}>
+    <Sign id="merch" side={side} title={dict.title}>
       <div className="grid items-center gap-6 sm:grid-cols-2">
         <div className="rounded-xl border-2 border-ink bg-sun py-6">
           <TShirt alt={dict.imageAlt} />

@@ -9,7 +9,7 @@ import { whatsappUrl } from "@/lib/site";
 
 const ACCENTS = ["var(--sun)", "var(--pink)", "var(--teal)", "var(--green)"];
 
-/** Courses as swipeable cards, each with a WhatsApp button that names the course. */
+/** Courses as cards (stacked on phones, swipeable from sm up), each with a WhatsApp button that names the course. */
 export default async function Courses({
   lang,
   dict,
@@ -25,9 +25,6 @@ export default async function Courses({
     <Sign
       id="courses"
       side={side}
-      grade="6a"
-      tape="var(--violet)"
-      tapeInk="var(--paper)"
       title={dict.title}
     >
       {courses.length === 0 ? (
@@ -37,7 +34,7 @@ export default async function Courses({
           {courses.map((course, i) => {
             const name = pick(course.name, lang);
             return (
-              <li key={course.id} className="w-[82%] sm:w-[46%] lg:w-[31%]">
+              <li key={course.id} className="sm:w-[46%] lg:w-[31%]">
                 <article className="flex h-full flex-col overflow-hidden rounded-xl border-2 border-ink bg-paper">
                   <div
                     className="relative aspect-[5/4] border-b-2 border-ink"
@@ -49,7 +46,7 @@ export default async function Courses({
                         unoptimized={!optimizable(course.imageUrl)}
                         alt=""
                         fill
-                        sizes="(min-width: 1024px) 16rem, (min-width: 640px) 45vw, 80vw"
+                        sizes="(min-width: 1024px) 16rem, (min-width: 640px) 45vw, 90vw"
                         className="object-cover"
                       />
                     )}

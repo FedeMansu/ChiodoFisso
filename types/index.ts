@@ -47,7 +47,7 @@ export interface Plan {
   features: Localized[];
   /** Reduced prices under the main one; with tiers, `period` labels the main price */
   tiers: { label: Localized; priceCents: number }[];
+  /** Add-ons (e.g. shoe rental), shown as small lines at the bottom of the card */
+  extras: { label: Localized; priceCents: number }[];
   highlighted: boolean;
-  /** An extra (e.g. shoe rental), shown under the plans */
-  addon: boolean;
 }

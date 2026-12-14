@@ -5,7 +5,7 @@ import Sign, { type Side } from "@/components/wall/Sign";
 /** Opening hours (days with the same times share a row), then how to get in (`children`: the plans). */
 export function Hours({ dict, side, children }: { dict: Dictionary["info"]; side: Side; children?: ReactNode }) {
   return (
-    <Sign id="info" side={side} grade="5b" tape="var(--sun)" title={dict.title}>
+    <Sign id="info" side={side} title={dict.title}>
       <p className="display-narrow text-sm text-muted">{dict.lastEntry}</p>
       <dl className="mt-3 divide-y-2 divide-dashed divide-line border-y-2 border-dashed border-line">
         {dict.hours.map((row) => (

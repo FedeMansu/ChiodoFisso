@@ -15,14 +15,12 @@ function formatPrice(cents: number, lang: Locale) {
 
 /**
  * "Come accedere": one ticket per plan, the highlighted one inverted. A plan with reduced
- * prices (tiers) shows them as a price list; add-ons (shoe rental) go in a centred strip underneath.
+ * prices (tiers) shows them as a price list; add-ons (shoe rental) are small lines at the bottom of their card.
  * The highlighted plan (the yearly membership) has a button to sign up online (Golee).
  * Shown inside the hours sign (see Hours), with its own anchor for the "Abbonamenti" menu link.
  */
 export default async function Plans({ lang, dict }: { lang: Locale; dict: Dictionary["plans"] }) {
-  const all = await getPlans();
-  const plans = all.filter((plan) => !plan.addon);
-  const addons = all.filter((plan) => plan.addon);
+  const plans = await getPlans();
 
   return (
     <section id="plans" aria-labelledby="plans-title" className="mt-10">
@@ -36,33 +34,6 @@ export default async function Plans({ lang, dict }: { lang: Locale; dict: Dictio
           {plans.map((plan) => (
             <PlanCard key={plan.id} plan={plan} lang={lang} signup={dict.signup} />
           ))}
-        </ul>
-      )}
-
-      {addons.length > 0 && (
-        <ul className="mt-4 space-y-3">
-          {addons.map((addon) => {
-            const period = pick(addon.period, lang);
-            return (
-              <li
-                key={addon.id}
-                className="rise flex flex-wrap items-center justify-center gap-x-3 gap-y-1 rounded-xl border-2 border-dashed border-ink bg-paper px-3 py-3 text-center sm:px-4"
-              >
-                <span
-                  aria-hidden="true"
-                  className="display grid size-9 shrink-0 place-items-center rounded-full border-2 border-ink bg-orange text-xl leading-none"
-                >
-                  +
-                </span>
-                <p className="min-w-0">
-                  <span className="display break-words text-base hyphens-auto sm:text-lg">{pick(addon.name, lang)}</span>
-                  {period && <span className="ml-2 text-sm font-semibold">{period}</span>}
-                </p>
-                {/* Centred; wraps under the name when the strip is narrow */}
-                <span className="pop display shrink-0 text-[2rem] text-orange">{formatPrice(addon.priceCents, lang)}</span>
-              </li>
-            );
-          })}
         </ul>
       )}
     </section>
@@ -103,7 +74,7 @@ function PlanCard({ plan, lang, signup }: { plan: Plan; lang: Locale; signup: st
 
       {list ? (
         // A price board: who, a dotted leader, the price. The main price is the first row.
-        <dl className="mt-4 space-y-1">
+        <dl className="mt-4 space-y-3">
           {[{ label: plan.period, priceCents: plan.priceCents }, ...plan.tiers].map((tier) => (
             <div key={pick(tier.label, lang)} className="flex items-baseline gap-2">
               <dt className="whitespace-nowrap text-sm font-semibold">{pick(tier.label, lang)}</dt>
@@ -119,6 +90,18 @@ function PlanCard({ plan, lang, signup }: { plan: Plan; lang: Locale; signup: st
           <span className="pop display text-[clamp(2rem,10vw,2.6rem)] text-orange">{formatPrice(plan.priceCents, lang)}</span>
           {period && <span className="text-sm font-semibold">{period}</span>}
         </p>
+      )}
+
+      {plan.extras.length > 0 && (
+        // Extras (shoe rental) stay quiet: small lines under a dashed rule, so the main prices lead
+        <dl className={`mt-5 space-y-1 border-t-2 border-dashed pt-3 ${plan.highlighted ? "border-paper/30" : "border-ink/20"}`}>
+          {plan.extras.map((extra) => (
+            <div key={pick(extra.label, lang)} className="flex items-baseline justify-center gap-3 text-base">
+              <dt className="font-semibold">{pick(extra.label, lang)}</dt>
+              <dd className="display text-xl text-orange tabular-nums">{formatPrice(extra.priceCents, lang)}</dd>
+            </div>
+          ))}
+        </dl>
       )}
 
       {plan.highlighted && (

@@ -1,5 +1,4 @@
 import type { CSSProperties, ReactNode } from "react";
-import { HOLD_SHAPES, HOLD_VIEWBOX } from "@/components/wall/holdShapes";
 import SignPanel from "@/components/wall/SignPanel";
 
 export type Side = "left" | "right";
@@ -12,20 +11,12 @@ export type Side = "left" | "right";
 export default function Sign({
   id,
   side,
-  grade,
-  tape,
-  tapeInk,
   title,
   badge,
   children,
 }: {
   id: string;
   side: Side;
-  /** Boulder grade shown on the tape label: the page gets "harder" as you go down */
-  grade: string;
-  /** Tape colour, a CSS colour */
-  tape: string;
-  tapeInk?: string;
   title: string;
   badge?: ReactNode;
   children: ReactNode;
@@ -42,21 +33,17 @@ export default function Sign({
           {
             "--tilt": side === "left" ? "-3deg" : "3deg",
             "--hang": side === "left" ? "25%" : "75%",
-            // The corner tape is the colour of the grade, like the tape under a boulder's start
-            "--sign-tape": tape,
+            // One tape colour for every sign (orange, like the route), so the page stays calm
+            "--sign-tape": "var(--orange)",
           } as CSSProperties
         }
       >
         <SignPanel />
         <header className="mb-6 flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
-            <span className="tape tape-in" style={{ "--tape": tape, "--tape-ink": tapeInk } as CSSProperties}>
-              <HoldIcon />
-              {grade}
-            </span>
             <h2
               id={`${id}-title`}
-              className="display mt-3 break-words text-[clamp(1.7rem,6.4vw,3.4rem)] hyphens-auto"
+              className="display break-words text-[clamp(1.7rem,6.4vw,3.4rem)] hyphens-auto"
             >
               {title}
             </h2>
@@ -66,13 +53,5 @@ export default function Sign({
         {children}
       </div>
     </section>
-  );
-}
-
-function HoldIcon() {
-  return (
-    <svg viewBox={HOLD_VIEWBOX} aria-hidden="true" className="h-3 w-3.5">
-      <path d={HOLD_SHAPES[3]} fill="currentColor" />
-    </svg>
   );
 }

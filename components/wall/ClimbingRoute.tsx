@@ -123,20 +123,17 @@ function layoutRoute(wall: HTMLElement): Hold[] {
   };
 
   // The board's start holds: zero-height markers at each hold's centre, as wide as the hold
-  let previousBottom: number | null = null;
   for (const marker of wall.querySelectorAll<HTMLElement>("[data-route-start-hold]")) {
     const r = box(marker);
     const shape = Number(marker.dataset.shape);
     const rotate = Number(marker.dataset.rotate);
     const size = marker.offsetWidth;
     holds.push({ x: r.left, y: r.top, size, shape, rotate, color: "", kind: "start", foot: r.top - holdTop(shape, rotate, size) });
-    // the board's own bottom edge, so the next hold goes on the wall below it
-    const board = marker.closest<HTMLElement>("section");
-    previousBottom = board ? box(board).bottom : r.top + size;
   }
   // The route runs top to bottom (the board lists its holds bottom row first)
   holds.sort((a, b) => a.y - b.y);
 
+  let previousBottom: number | null = null;
   for (const sign of wall.querySelectorAll<HTMLElement>("[data-sign]")) {
     const r = box(sign);
     const signOnLeft = sign.dataset.side === "left";
@@ -383,7 +380,7 @@ export default function ClimbingRoute() {
         ref={climberRef}
         aria-hidden="true"
         data-ready="false"
-        className="climber absolute left-0 top-0 z-20 w-20 origin-[42%_100%] opacity-0 transition-opacity duration-500 data-[ready=true]:opacity-100 sm:w-[6.5rem]"
+        className="climber absolute left-0 top-0 z-20 w-[5.5rem] origin-[42%_100%] opacity-0 transition-opacity duration-500 data-[ready=true]:opacity-100 sm:w-[6.5rem] lg:w-[7.5rem]"
       >
         <button
           type="button"
@@ -401,7 +398,7 @@ export default function ClimbingRoute() {
           )}
           <div ref={faceRef} data-face="left" className="goat-face">
             <div className="goat-rest">
-              <Goat sizes="104px" className="w-full drop-shadow-[2px_3px_0_rgb(22_22_26/0.25)]" />
+              <Goat sizes="120px" className="w-full drop-shadow-[2px_3px_0_rgb(22_22_26/0.25)]" />
             </div>
           </div>
         </button>

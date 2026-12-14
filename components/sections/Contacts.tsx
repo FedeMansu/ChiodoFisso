@@ -53,7 +53,7 @@ function MapCard({ label }: { label: string }) {
 
 export default function Contacts({ dict, title, side }: { dict: Dictionary["contacts"]; title: string; side: Side }) {
   return (
-    <Sign id="contacts" side={side} grade="7c" tape="var(--teal)" title={title}>
+    <Sign id="contacts" side={side} title={title}>
       <div className="grid gap-6 md:grid-cols-2">
         <div className="min-w-0">
           <a

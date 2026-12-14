@@ -16,8 +16,8 @@
   --osb-a-v: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.045 0.012' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='discrete' tableValues='0 0.55 0.15 0.85 0.3 1 0.05 0.65 0.4 0.9'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.29 0 0 0 0 0.12 0.3 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
   --osb-b-v: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.013 0.045' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='discrete' tableValues='0.2 0.9 0 0.6 1 0.3 0.75 0.1 0.5'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.93 0 0 0 0 0.8 0.3 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
   --osb-fine-v: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7 0.3' numOctaves='1' seed='2' stitchTiles='stitch'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='discrete' tableValues='0 0 0.4 0 0.9 0 0.2'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.22 0 0 0 0 0.1 0.25 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
-  /* T-nut holes, in a staggered grid like a real wall */
-  --tnut: radial-gradient(circle, rgb(22 22 26 / 0.55) 1.4px, rgb(22 22 26 / 0.12) 2.3px, transparent 2.9px);
+  /* T-nut holes, in a staggered grid like a real wall (96px apart, 48px offset: see body and .osb-panel) */
+  --tnut: radial-gradient(circle, rgb(22 22 26 / 0.55) 2.1px, rgb(22 22 26 / 0.12) 3.2px, transparent 4px);
   /* Signs: white sheets taped to the wall */
   --panel-white: #fffefb;
   --speck-fine: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='1' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.43 0 0 0 0 0.41 7 0 0 0 -4.95'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
@@ -62,8 +62,8 @@ html {
 body {
   background-color: var(--wall);
   background-image: var(--tnut), var(--tnut), var(--speck-fine), var(--speck-coarse), var(--speck-cloud);
-  background-size: 40px 40px, 40px 40px, 160px 160px, 240px 240px, 420px 420px;
-  background-position: 0 0, 20px 20px, 0 0, 0 0, 0 0;
+  background-size: 96px 96px, 96px 96px, 160px 160px, 240px 240px, 420px 420px;
+  background-position: 0 0, 48px 48px, 0 0, 0 0, 0 0;
   color: var(--ink);
   font-family: var(--font-sans);
 }
@@ -79,8 +79,8 @@ body {
   .osb-panel {
     background-color: var(--osb);
     background-image: var(--tnut), var(--tnut), var(--osb-b), var(--osb-a), var(--osb-fine);
-    background-size: 40px 40px, 40px 40px, 300px 300px, 300px 300px, 140px 140px;
-    background-position: 0 0, 20px 20px, 0 0, 0 0, 0 0;
+    background-size: 96px 96px, 96px 96px, 300px 300px, 300px 300px, 140px 140px;
+    background-position: 0 0, 48px 48px, 0 0, 0 0, 0 0;
   }
   .osb-panel-v {
     background-image: var(--tnut), var(--tnut), var(--osb-b-v), var(--osb-a-v), var(--osb-fine-v);
@@ -106,7 +106,7 @@ body {
   /*
    * A sign is a white sheet taped to the wall, like the gym's boulder cards. Drawn by SignPanel,
    * behind the content: the sheet (no outline, a soft shadow) and a strip of tape across each
-   * top corner, in the colour of the sign's grade.
+   * top corner, in orange (--sign-tape, set by Sign).
    */
   .sign {
     position: relative;
@@ -127,7 +127,7 @@ body {
       0 1px 2px rgb(22 22 26 / 0.12),
       0 10px 24px -6px rgb(22 22 26 / 0.28);
   }
-  /* Tape: the sign's grade colour (--sign-tape, set by Sign; plain cloth tape without one),
+  /* Tape: orange (--sign-tape, set by Sign; plain cloth tape without one),
      a little see-through, woven, with torn ends */
   .sign-tape {
     position: absolute;
@@ -142,26 +142,6 @@ body {
   }
   .sign-tape:nth-child(2) { top: -0.35rem; left: -1.1rem; rotate: -38deg; }
   .sign-tape:nth-child(3) { top: -0.3rem; right: -1.1rem; rotate: 41deg; }
-
-  /* Route tape, like the labels under the start hold of a boulder */
-  .tape {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.3rem 0.9rem 0.3rem 0.75rem;
-    background: var(--tape, var(--orange));
-    color: var(--tape-ink, var(--ink));
-    font-weight: 900;
-    font-stretch: 125%;
-    font-variation-settings: "wdth" 125;
-    font-size: 0.8rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    line-height: 1;
-    transform: rotate(-2deg);
-    /* torn ends */
-    clip-path: polygon(0 8%, 4% 0, 96% 6%, 100% 0, 98% 50%, 100% 100%, 95% 94%, 3% 100%, 0 92%, 2% 50%);
-  }
 
   /* Buttons: chunky, with a hard shadow that presses in on tap */
   .btn {
@@ -198,24 +178,29 @@ body {
   .btn-whatsapp { --btn-bg: var(--green); --btn-ink: var(--ink); }
   .btn-sm { min-height: 2.5rem; padding: 0.45rem 1rem; font-size: 0.85rem; }
 
-  /* Horizontal swipe rows (courses, posts) */
+  /* Card rows (courses): stacked on phones, a horizontal swipe row from 40rem (sm) up */
   .swipe {
-    display: flex;
+    display: grid;
     gap: 1rem;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
-    padding-bottom: 0.75rem;
-    /* bleed to the sign edges (--pad is the sign padding) so cards peek in from the side */
-    margin-inline: calc(var(--pad, 1.25rem) * -1);
-    padding-inline: var(--pad, 1.25rem);
-    scroll-padding-inline: var(--pad, 1.25rem);
   }
-  .swipe::-webkit-scrollbar { display: none; }
-  .swipe > * {
-    flex: 0 0 auto;
-    scroll-snap-align: start;
+  @media (width >= 40rem) {
+    .swipe {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      padding-bottom: 0.75rem;
+      /* bleed to the sign edges (--pad is the sign padding) so cards peek in from the side */
+      margin-inline: calc(var(--pad, 1.25rem) * -1);
+      padding-inline: var(--pad, 1.25rem);
+      scroll-padding-inline: var(--pad, 1.25rem);
+    }
+    .swipe::-webkit-scrollbar { display: none; }
+    .swipe > * {
+      flex: 0 0 auto;
+      scroll-snap-align: start;
+    }
   }
 }
 
@@ -343,12 +328,6 @@ html:has(dialog[open]) {
     animation-timeline: view();
     animation-range: entry 10% entry 90%;
   }
-  /* Tape labels get slapped on */
-  .tape-in {
-    animation: tape-in linear both;
-    animation-timeline: view();
-    animation-range: entry 30% cover 35%;
-  }
   /* Children rising one after the other, e.g. hours rows and gallery tiles */
   .rise {
     animation: rise linear both;
@@ -375,10 +354,6 @@ html:has(dialog[open]) {
 @keyframes hold-in {
   from { transform: scale(0) rotate(-90deg); }
   to { transform: none; }
-}
-@keyframes tape-in {
-  from { opacity: 0; transform: scale(1.6) rotate(-12deg); }
-  to { opacity: 1; transform: rotate(-2deg); }
 }
 @keyframes rise {
   from { opacity: 0; transform: translateY(1.5rem); }
