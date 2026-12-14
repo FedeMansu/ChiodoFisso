@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Archivo } from "next/font/google";
 import { hasLocale, locales } from "@/lib/i18n";
+import { site } from "@/lib/site";
 import { getDictionary } from "./dictionaries";
 import "../globals.css";
 
@@ -23,6 +24,8 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   if (!hasLocale(lang)) return {};
   const dict = await getDictionary(lang);
   return {
+    // Full links (canonical, languages) once the domain is set in lib/site.ts
+    metadataBase: site.url ? new URL(site.url) : undefined,
     title: dict.meta.title,
     description: dict.meta.description,
     alternates: {

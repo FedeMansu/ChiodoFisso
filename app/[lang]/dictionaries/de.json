@@ -83,6 +83,9 @@
     "title": "Sponsoren und Partner"
   },
   "footer": {
-    "rights": "Alle Rechte vorbehalten."
+    "rights": "Alle Rechte vorbehalten.",
+    "privacy": "Datenschutz",
+    "taxCode": "Steuernr.",
+    "vatNumber": "USt-IdNr."
   }
 }

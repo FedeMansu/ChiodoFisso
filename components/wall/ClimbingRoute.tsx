@@ -40,7 +40,7 @@ const LOOKOUT = 0.62;
 /** Vertical distance between two moves on the route */
 const SPACING = 200;
 /** Tiny decorative holds between two moves of the route (kept few, so the wall stays calm) */
-const TINY_PER_MOVE = 1;
+const TINY_PER_MOVE = 3;
 /** Hold size multiplier: phones have only a narrow strip of wall beside the signs */
 const holdScale = (wallWidth: number) => (wallWidth < 640 ? 1 : 1.45);
 /**
@@ -158,7 +158,7 @@ function layoutRoute(wall: HTMLElement): Hold[] {
       if (m === moves - 1) break;
       // Once in a while a hold of another route nearby, smaller and not used by the goat
       if (rand(n) > 0.75) {
-        add(center + (m % 2 ? -1 : 1) * swing * 0.9 + (rand(n) - 0.5) * 16, y + gap * 0.45, "decor", DECOR_COLORS[n % DECOR_COLORS.length], (18 + rand(n) * 8) * k);
+        add(center + (m % 2 ? -1 : 1) * swing * 0.9 + (rand(n) - 0.5) * 16, y + gap * 0.45, "decor", DECOR_COLORS[n % DECOR_COLORS.length], (22 + rand(n) * 9) * k);
       }
       // Tiny holds (screw-ons, footholds) scattered across the strip, between the moves
       for (let t = 0; t < TINY_PER_MOVE; t++) {
@@ -167,7 +167,7 @@ function layoutRoute(wall: HTMLElement): Hold[] {
           y + gap * ((t + 0.5) / TINY_PER_MOVE) + (rand(n + 7) - 0.5) * gap * 0.2,
           "decor",
           DECOR_COLORS[n % DECOR_COLORS.length],
-          (9 + rand(n + 3) * 5) * k,
+          (14 + rand(n + 3) * 7) * k,
         );
       }
     }

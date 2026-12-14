@@ -1,14 +1,24 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
+import type { Locale } from "@/lib/i18n";
 import { site } from "@/lib/site";
 
 /**
- * The foot of the wall, on OSB like the wall panels: sponsors and copyright. The
+ * The foot of the wall, on OSB like the wall panels: sponsors, then who runs the site (the
+ * association's details from lib/site.ts, those filled in) and the privacy notice link. The
  * language switcher is in the header, the socials in the contacts sign.
  * Kept short on purpose: at the bottom of the page the crash pad above it must
  * still be on screen, because that is where the goat lands.
  */
-export default function Footer({ dict }: { dict: Dictionary }) {
+export default function Footer({ lang, dict }: { lang: Locale; dict: Dictionary }) {
+  const { legal } = site;
+  const details = [
+    legal.address,
+    legal.taxCode && `${dict.footer.taxCode} ${legal.taxCode}`,
+    legal.vatNumber && `${dict.footer.vatNumber} ${legal.vatNumber}`,
+  ].filter(Boolean);
+
   return (
     <footer className="osb border-t-2 border-ink text-ink">
       <div className="mx-auto max-w-6xl px-4 py-8 sm:px-8 sm:py-10">
@@ -40,9 +50,15 @@ export default function Footer({ dict }: { dict: Dictionary }) {
           </ul>
         </section>
 
-        <p className="mt-6 border-t-2 border-dashed border-ink/25 pt-5 text-xs text-ink/65">
-          © {site.name} {site.town} · {dict.footer.rights}
-        </p>
+        <div className="mt-6 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-t-2 border-dashed border-ink/25 pt-5 text-xs text-ink/65">
+          <p>
+            © {legal.name || `${site.name} ${site.town}`} · {dict.footer.rights}
+            {details.length > 0 && <span className="block">{details.join(" · ")}</span>}
+          </p>
+          <Link href={`/${lang}/privacy`} className="font-semibold text-ink underline decoration-2 underline-offset-4 hover:decoration-orange">
+            {dict.footer.privacy}
+          </Link>
+        </div>
       </div>
     </footer>
   );

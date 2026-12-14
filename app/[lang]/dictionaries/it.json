@@ -83,6 +83,9 @@
     "title": "Sponsor e collaborazioni"
   },
   "footer": {
-    "rights": "Tutti i diritti riservati."
+    "rights": "Tutti i diritti riservati.",
+    "privacy": "Privacy",
+    "taxCode": "C.F.",
+    "vatNumber": "P.IVA"
   }
 }

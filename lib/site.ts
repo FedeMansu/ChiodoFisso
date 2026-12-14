@@ -4,6 +4,30 @@ export const site = {
   name: "Chiodo Fisso",
   town: "Tolmezzo",
 
+  /**
+   * The site's address once it is online, e.g. "https://www.chiodofisso.it" (no slash at the end).
+   * Search engines need it for the full links to each language. Empty: links stay relative.
+   */
+  url: "",
+
+  /**
+   * Who runs the site: shown in the footer and in the privacy notice (/it/privacy).
+   * TO FILL IN before going live. An empty value is simply not shown, and the build prints
+   * a reminder while any is missing.
+   */
+  legal: {
+    /** Full legal name, e.g. "ASD Chiodo Fisso" */
+    name: "",
+    /** Registered address (sede legale) */
+    address: "",
+    /** Codice fiscale */
+    taxCode: "",
+    /** Partita IVA, if the association has one (it must then be shown on the site) */
+    vatNumber: "",
+    /** Email for privacy questions and requests */
+    privacyEmail: "",
+  },
+
   /** WhatsApp number in international format, digits only. */
   whatsapp: "393386768193",
   whatsappDisplay: "338 676 8193",

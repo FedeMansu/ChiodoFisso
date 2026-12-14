@@ -57,6 +57,7 @@ These are the same in every language: the WhatsApp number, social profiles, the 
 > **Before going live:**
 > - Create the **content spreadsheet** and put its links in `lib/sheetLinks.ts` (see below).
 > - Replace the **placeholder photos** of the courses and the event covers, and the placeholder album links.
+> - Fill in **`legal`** (the association's full name, registered address, codice fiscale, partita IVA if any, privacy email) and **`url`** (the site's domain, for the full links search engines need). They appear in the footer and the privacy notice ([app/[lang]/privacy/page.tsx](app/[lang]/privacy/page.tsx)); empty ones are not shown, and the build prints a reminder while any is missing. Have the privacy text checked by the association.
 
 ### Brand assets (`public/brand/`)
 

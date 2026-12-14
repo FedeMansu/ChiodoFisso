@@ -54,7 +54,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </main>
         <CrashPad backToTop={dict.nav.backToTop} />
       </div>
-      <Footer dict={dict} />
+      <Footer lang={lang} dict={dict} />
     </>
   );
 }
