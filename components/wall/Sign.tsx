@@ -26,7 +26,7 @@ export default function Sign({
       <div
         data-sign
         data-side={side}
-        className={`sign sign-in relative z-10 w-[calc(100%-4rem)] p-[var(--pad)] [--pad:1rem] sm:[--pad:2rem] md:w-[min(100%-15rem,52rem)] ${
+        className={`sign sign-in relative z-10 w-[calc(100%-5rem)] p-[var(--pad)] [--pad:1rem] sm:[--pad:2rem] md:w-[min(100%-15rem,52rem)] ${
           side === "right" ? "ml-auto" : ""
         }`}
         style={

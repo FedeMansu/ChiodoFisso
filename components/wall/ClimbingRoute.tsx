@@ -39,8 +39,8 @@ const DECOR_COLORS = ["var(--teal)", "var(--violet)", "var(--pink)", "var(--gree
 const LOOKOUT = 0.62;
 /** Vertical distance between two moves on the route */
 const SPACING = 200;
-/** Tiny decorative holds between two moves of the route (kept few, so the wall stays calm) */
-const TINY_PER_MOVE = 3;
+/** Tiny decorative holds between two moves of the route: fewer on phones, where the strip of wall is narrow */
+const tinyPerMove = (wallWidth: number) => (wallWidth < 640 ? 1 : 3);
 /** Hold size multiplier: phones have only a narrow strip of wall beside the signs */
 const holdScale = (wallWidth: number) => (wallWidth < 640 ? 1 : 1.45);
 /**
@@ -100,6 +100,7 @@ const rand = (n: number) => {
 function layoutRoute(wall: HTMLElement): Hold[] {
   const width = wall.clientWidth;
   const k = holdScale(width);
+  const tiny = tinyPerMove(width);
   // Layout position relative to the wall. Offsets ignore CSS transforms, so the
   // signs' entrance animations don't move the holds around.
   const box = (el: HTMLElement) => {
@@ -161,10 +162,10 @@ function layoutRoute(wall: HTMLElement): Hold[] {
         add(center + (m % 2 ? -1 : 1) * swing * 0.9 + (rand(n) - 0.5) * 16, y + gap * 0.45, "decor", DECOR_COLORS[n % DECOR_COLORS.length], (22 + rand(n) * 9) * k);
       }
       // Tiny holds (screw-ons, footholds) scattered across the strip, between the moves
-      for (let t = 0; t < TINY_PER_MOVE; t++) {
+      for (let t = 0; t < tiny; t++) {
         add(
           laneLeft + 6 + rand(n) * Math.max(0, laneRight - laneLeft - 12),
-          y + gap * ((t + 0.5) / TINY_PER_MOVE) + (rand(n + 7) - 0.5) * gap * 0.2,
+          y + gap * ((t + 0.5) / tiny) + (rand(n + 7) - 0.5) * gap * 0.2,
           "decor",
           DECOR_COLORS[n % DECOR_COLORS.length],
           (14 + rand(n + 3) * 7) * k,
