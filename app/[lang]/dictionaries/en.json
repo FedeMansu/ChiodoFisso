@@ -43,7 +43,6 @@
     "contact": "Message us!",
     "whatsappMessage": "Hi! I'd like some info about the course: {course}",
     "empty": "New courses coming soon.",
-    "perMonth": "/month",
     "lessons": "{count} lessons a month",
     "note": "*Medical certificate required"
   },
