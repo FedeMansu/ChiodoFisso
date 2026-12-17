@@ -8,7 +8,7 @@ The whole page is a bouldering wall, designed for phones first, modelled on the 
 
 The page has:
 
-- **Hero**: the orange start zone, drawn as the gym's LED training board: the logo set into the board a little above the middle, with the holds under its shape cleared so they sit around it ([BoardClearance.tsx](components/wall/BoardClearance.tsx), using a mask of the logo made by `npm run logo:mask`), the real board's set on its grid (11 × 18, a blue or cream hold on every point, copied from a photo into `SET` in [Hero.tsx](components/sections/Hero.tsx)). Only the goat's two start holds are lit: blue, with green LEDs that come on at load.
+- **Hero**: split by a diagonal seam ([WallPanels.tsx](components/wall/WallPanels.tsx)): the logo high on the left on OSB, then what the gym is on a light panel ("Il Chiodo è:", a short intro with a few parts in orange), and the goat's two orange start holds at the bottom right, with green LEDs that come on at load ([Hero.tsx](components/sections/Hero.tsx)).
 - **The gym in numbers** (Moonboard, boulders, …)
 - **Opening hours** and, on the same sign, the **prices** ("Come accedere", with its own `#plans` anchor for the menu): one card per ticket, reduced prices as a price list, shoe rental as an add-on, and, in the highlighted card (the yearly membership), a button to subscribe online on the club's management system (Golee, `signupUrl` in `lib/site.ts`)
 - **Courses** (swipeable cards), **gallery** (one card per event, linking to its photos on Google Photos), **merch** (currently turned off) and **contacts**
@@ -20,7 +20,7 @@ Logo and goat come from the gym's Canva design. The font is [Archivo](https://fo
 
 [components/wall/ClimbingRoute.tsx](components/wall/ClimbingRoute.tsx) lays the holds out from the page itself:
 
-- the board's two green start holds in the hero (`data-route-start-hold`)
+- the two orange start holds in the hero (`data-route-start-hold`)
 - a zig-zag beside every sign (`data-sign`, `data-side`)
 - one in each gap between signs, where the route crosses over
 - the crash pad at the end (`data-route-end`)
@@ -118,6 +118,5 @@ If a link stops returning a CSV (for example the tab was unpublished), the build
     │   └── albums.ts                 # events as localized gallery cards
     ├── content/                      # templates of the three tabs (and fallback while a link is empty)
     ├── public/brand/                 # goat and logo lettering (from the Canva design)
-    ├── scripts/logo-mask.mjs         # npm run logo:mask: the logo mask used by the hero board
     ├── types/index.ts
     └── proxy.ts                      # redirects / to the visitor's language

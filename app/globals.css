@@ -86,6 +86,27 @@ body {
     background-image: var(--tnut), var(--tnut), var(--osb-b-v), var(--osb-a-v), var(--osb-fine-v);
   }
 
+  /*
+   * The bare wall without its T-nut holes, behind a block of text (the hero's intro) so the holes
+   * don't show through the letters. Reaches 1rem past the block, fading out at its edges so it
+   * blends into the wall around it. The block must be positioned.
+   */
+  .wall-clear::before {
+    content: "";
+    position: absolute;
+    inset: -1rem;
+    z-index: -1;
+    background-color: var(--wall);
+    background-image: var(--speck-fine), var(--speck-coarse), var(--speck-cloud);
+    background-size: 160px 160px, 240px 240px, 420px 420px;
+    --fade-x: linear-gradient(to right, transparent, #000 1rem, #000 calc(100% - 1rem), transparent);
+    --fade-y: linear-gradient(to bottom, transparent, #000 1rem, #000 calc(100% - 1rem), transparent);
+    -webkit-mask-image: var(--fade-x), var(--fade-y);
+    -webkit-mask-composite: source-in;
+    mask-image: var(--fade-x), var(--fade-y);
+    mask-composite: intersect;
+  }
+
   /* Extra-wide black caps for headings, prices, labels */
   .display {
     font-weight: 900;
@@ -258,6 +279,24 @@ html:has(dialog[open]) {
   100% { opacity: 0; transform: translateY(-6px); }
 }
 
+/*
+ * The hero logo on wide screens (xl): as big as the first screen allows, near the left edge and
+ * centred in the height below the navbar (4rem), a little above the middle, so it fills its OSB
+ * panel (see WallPanels).
+ * Its height is the logo's (1616 × 1360) for that width. Offsets, not a transform: WallPanels
+ * and ClimbingRoute measure it.
+ */
+@media (min-width: 80rem) {
+  .hero-logo {
+    --logo-w: min(60rem, 76svh);
+    position: absolute;
+    left: 3vw;
+    top: calc(4rem + (100svh - 4rem - var(--logo-w) * 0.8416) / 2 - 3svh);
+    width: var(--logo-w);
+    margin-left: 0;
+  }
+}
+
 /* Hero entrance on page load */
 .logo-in {
   animation: logo-in 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) both;
@@ -270,7 +309,7 @@ html:has(dialog[open]) {
 .board-led {
   transform: translate(-50%, -50%);
   background: var(--led);
-  /* ink ring so the lights read on the orange board */
+  /* ink ring so the lights read on any panel */
   box-shadow: 0 0 0 1.5px var(--ink), 0 0 8px 3px var(--led), 0 0 18px 5px color-mix(in srgb, var(--led) 50%, transparent);
   animation: led-on 0.35s ease-out both;
   animation-delay: var(--delay, 1s);
@@ -340,11 +379,6 @@ html:has(dialog[open]) {
     animation-timeline: view();
     animation-range: entry 25% cover 40%;
   }
-  .hero-out {
-    animation: hero-out linear both;
-    animation-timeline: scroll(root);
-    animation-range: 0 90vh;
-  }
 }
 @keyframes sign-in {
   0% { opacity: 0; transform: translateY(2.5rem) rotate(var(--tilt, -4deg)); }
@@ -364,9 +398,6 @@ html:has(dialog[open]) {
   70% { opacity: 1; transform: scale(1.08) rotate(2deg); }
   100% { opacity: 1; transform: none; }
 }
-@keyframes hero-out {
-  to { transform: translateY(-12%) scale(0.9); opacity: 0.35; }
-}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto !important; }
@@ -374,9 +405,4 @@ html:has(dialog[open]) {
     animation: none !important;
     transition: none !important;
   }
-}
-
-/* The hero logo, set into the board: a light shadow, like the holds' */
-.logo-shadow {
-  filter: drop-shadow(0 3px 4px rgb(22 22 26 / 0.3));
 }

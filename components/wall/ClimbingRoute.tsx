@@ -7,7 +7,7 @@ import { HOLD_SHAPES, HOLD_VIEWBOX } from "@/components/wall/holdShapes";
 /**
  * The goat's route down the wall.
  *
- * Holds are laid out from the page itself: the board's two start holds in the hero
+ * Holds are laid out from the page itself: the two start holds in the hero
  * (`data-route-start-hold`, drawn by the hero itself),
  * a zig-zag in the free strip of wall beside every sign (`data-sign` +
  * `data-side`), one in each gap between signs, and the crash pad at the end
@@ -39,8 +39,11 @@ const DECOR_COLORS = ["var(--teal)", "var(--violet)", "var(--pink)", "var(--gree
 const LOOKOUT = 0.62;
 /** Vertical distance between two moves on the route */
 const SPACING = 200;
-/** Tiny decorative holds between two moves of the route: fewer on phones, where the strip of wall is narrow */
-const tinyPerMove = (wallWidth: number) => (wallWidth < 640 ? 1 : 3);
+/**
+ * Tiny decorative holds between two moves of the route, kept few so the route stands out:
+ * one per move, and on phones (a narrow strip of wall) one every other move
+ */
+const tinyPerMove = (wallWidth: number, move: number) => (wallWidth >= 640 || move % 2 === 0 ? 1 : 0);
 /** Hold size multiplier: phones have only a narrow strip of wall beside the signs */
 const holdScale = (wallWidth: number) => (wallWidth < 640 ? 1 : 1.45);
 /**
@@ -100,7 +103,6 @@ const rand = (n: number) => {
 function layoutRoute(wall: HTMLElement): Hold[] {
   const width = wall.clientWidth;
   const k = holdScale(width);
-  const tiny = tinyPerMove(width);
   // Layout position relative to the wall. Offsets ignore CSS transforms, so the
   // signs' entrance animations don't move the holds around.
   const box = (el: HTMLElement) => {
@@ -161,7 +163,12 @@ function layoutRoute(wall: HTMLElement): Hold[] {
       if (rand(n) > 0.75) {
         add(center + (m % 2 ? -1 : 1) * swing * 0.9 + (rand(n) - 0.5) * 16, y + gap * 0.45, "decor", DECOR_COLORS[n % DECOR_COLORS.length], (22 + rand(n) * 9) * k);
       }
+      // And one beside every sign for sure, halfway down, on the other side of the lane
+      if (m === Math.floor((moves - 2) / 2)) {
+        add(center + (m % 2 ? 1 : -1) * swing * 0.9 + (rand(n) - 0.5) * 16, y + gap * 0.55, "decor", DECOR_COLORS[n % DECOR_COLORS.length], (22 + rand(n) * 9) * k);
+      }
       // Tiny holds (screw-ons, footholds) scattered across the strip, between the moves
+      const tiny = tinyPerMove(width, m);
       for (let t = 0; t < tiny; t++) {
         add(
           laneLeft + 6 + rand(n) * Math.max(0, laneRight - laneLeft - 12),

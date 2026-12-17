@@ -6,8 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint",
-    "logo:mask": "node scripts/logo-mask.mjs"
+    "lint": "eslint"
   },
   "dependencies": {
     "next": "16.5.1",

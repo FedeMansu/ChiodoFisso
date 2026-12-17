@@ -15,7 +15,9 @@
     "backToTop": "Torna su"
   },
   "hero": {
-    "logoAlt": "Chiodo Fisso"
+    "logoAlt": "Chiodo Fisso",
+    "title": "Il Chiodo è:",
+    "intro": "Un posto dove arrampicare e non solo: è una casa, una comunità, uno spazio vivo di amicizie, idee e progetti condivisi. **Un luogo in cui si viene per allenarsi, sul serio e non** – tra metri di parete, Moonboard e spray wall – **e si resta perché ci si sente a casa.**"
   },
   "info": {
     "title": "Orari",
@@ -57,7 +59,6 @@
     "items": [
       { "value": "Moonboard 40°", "label": "& spray wall" },
       { "value": "90+", "label": "blocchi (80–100)" },
-      { "value": "400+ m²", "label": "di parete" },
       { "value": "35 min", "label": "da Udine" }
     ]
   },

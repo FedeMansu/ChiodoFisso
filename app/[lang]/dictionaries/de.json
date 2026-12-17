@@ -15,7 +15,9 @@
     "backToTop": "Nach oben"
   },
   "hero": {
-    "logoAlt": "Chiodo Fisso"
+    "logoAlt": "Chiodo Fisso",
+    "title": "Il Chiodo ist:",
+    "intro": "Ein Ort zum Klettern und noch viel mehr: ein Zuhause, eine Gemeinschaft, ein lebendiger Raum voller Freundschaften, Ideen und gemeinsamer Projekte. **Ein Ort, an den man zum Trainieren kommt, ernsthaft oder nicht** – zwischen Metern Wand, Moonboard und Spraywall – **und an dem man bleibt, weil man sich zu Hause fühlt.**"
   },
   "info": {
     "title": "Öffnungszeiten",
@@ -57,7 +59,6 @@
     "items": [
       { "value": "Moonboard 40°", "label": "& Spraywall" },
       { "value": "90+", "label": "Boulder (80–100)" },
-      { "value": "400+ m²", "label": "Kletterwand" },
       { "value": "35 Min.", "label": "von Udine" }
     ]
   },

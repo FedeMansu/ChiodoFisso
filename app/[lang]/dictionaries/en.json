@@ -15,7 +15,9 @@
     "backToTop": "Back to top"
   },
   "hero": {
-    "logoAlt": "Chiodo Fisso"
+    "logoAlt": "Chiodo Fisso",
+    "title": "Il Chiodo is:",
+    "intro": "A place to climb and much more: a home, a community, a living space of friendships, ideas and shared projects. **A place you come to train, seriously or not** – among metres of wall, Moonboard and spray wall – **and stay because it feels like home.**"
   },
   "info": {
     "title": "Opening hours",
@@ -57,7 +59,6 @@
     "items": [
       { "value": "Moonboard 40°", "label": "& spray wall" },
       { "value": "90+", "label": "problems (80–100)" },
-      { "value": "400+ m²", "label": "of wall" },
       { "value": "35 min", "label": "from Udine" }
     ]
   },
