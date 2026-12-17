@@ -63,7 +63,7 @@ export default function Hero({ dict }: { dict: Dictionary["hero"] }) {
       {/* Logo and intro fit the first screen: their sizes follow its height too.
           lg:static: the group's lg position (from WallPanels) is relative to the section. */}
       <div className="relative mx-auto flex min-h-[100svh] w-full max-w-6xl flex-col px-4 pb-6 pt-[4.5rem] sm:px-8 sm:pb-8 sm:pt-24 lg:static">
-        <div data-board-logo className="hero-logo relative -ml-4 w-[min(100vw,52rem,42svh)] sm:-ml-8 sm:w-[min(100vw,52rem,62svh)] lg:w-[min(56rem,56svh)]">
+        <div data-board-logo className="hero-logo relative w-[min(100vw,52rem,42svh)] self-center sm:-ml-8 sm:self-start sm:w-[min(100vw,52rem,62svh)] lg:w-[min(56rem,56svh)]">
           <h1 className="logo-in">
             <BrandLogo alt={dict.logoAlt} preload />
           </h1>
