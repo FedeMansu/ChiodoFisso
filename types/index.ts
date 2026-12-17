@@ -15,15 +15,25 @@ export interface Event {
   coverUrl: string | null;
 }
 
+/** A course: who it is for and its options (how long a lesson is, what it costs). */
 export interface Course {
   id: number;
   name: Localized;
-  description: Localized | null;
-  instructor: string | null;
-  instructorRole: Localized | null;
+  /** Who it is for, e.g. "Dai 5 (compiuti) ai 12 anni" */
+  ages: Localized | null;
+  /** A photo: a file in /public, a direct image link, or a Google Photos link (lib/photos.ts) */
   imageUrl: string | null;
-  schedule: Localized | null;
-  priceLabel: Localized | null;
+  options: CourseOption[];
+}
+
+/** One way to take a course: lessons of a given length, so many a month, for a monthly price. */
+export interface CourseOption {
+  /** Length of a lesson, as written in the sheet, e.g. "2h" */
+  duration: string | null;
+  /** Price a month, in cents */
+  priceCents: number | null;
+  /** Lessons a month */
+  lessons: number | null;
 }
 
 // ---- Already-localized shapes passed from server to client components

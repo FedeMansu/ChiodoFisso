@@ -2,18 +2,10 @@ import { Suspense } from "react";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
 import CardsPlaceholder from "@/components/CardsPlaceholder";
 import { ArrowIcon } from "@/components/icons";
-import { intlLocale, pick, type Locale } from "@/lib/i18n";
+import { formatPrice, pick, type Locale } from "@/lib/i18n";
 import { getPlans } from "@/lib/content";
 import { site } from "@/lib/site";
 import type { Plan } from "@/types";
-
-function formatPrice(cents: number, lang: Locale) {
-  return new Intl.NumberFormat(intlLocale[lang], {
-    style: "currency",
-    currency: "EUR",
-    maximumFractionDigits: cents % 100 === 0 ? 0 : 2,
-  }).format(cents / 100);
-}
 
 /**
  * "Come accedere": one ticket per plan, the highlighted one inverted. A plan with reduced

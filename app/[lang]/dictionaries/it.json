@@ -42,7 +42,10 @@
     "title": "I nostri corsi",
     "contact": "Scrivici qui!",
     "whatsappMessage": "Ciao! Vorrei informazioni sul corso: {course}",
-    "empty": "Nuovi corsi in arrivo."
+    "empty": "Nuovi corsi in arrivo.",
+    "perMonth": "/mese",
+    "lessons": "{count} lezioni al mese",
+    "note": "*Certificato medico obbligatorio"
   },
   "plans": {
     "title": "Come accedere",

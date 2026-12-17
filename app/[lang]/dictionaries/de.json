@@ -42,7 +42,10 @@
     "title": "Unsere Kurse",
     "contact": "Schreib uns!",
     "whatsappMessage": "Hallo! Ich hätte gern Infos zum Kurs: {course}",
-    "empty": "Neue Kurse folgen bald."
+    "empty": "Neue Kurse folgen bald.",
+    "perMonth": "/Monat",
+    "lessons": "{count} Einheiten im Monat",
+    "note": "*Ärztliches Attest erforderlich"
   },
   "plans": {
     "title": "Eintritt",

@@ -7,27 +7,31 @@ import type { Course, Event, Plan } from "@/types";
 // The page is regenerated at most every 5 minutes (revalidate in app/[lang]/page.tsx), and
 // Google takes a few minutes to update a published tab: an edit shows within about 5–10 minutes.
 
-/** The "corsi" tab: one course per row, in order. A row with "no" under "attivo" is hidden. */
+/**
+ * The "corsi" tab, read top to bottom, one option of a course per row. A row with a name (nome)
+ * starts a course, with who it is for (eta), a photo (foto) and its first option; the rows below it without a
+ * name add more options. An option is the length of a lesson (durata, e.g. "2h"), the price a
+ * month (prezzo) and the lessons a month (lezioni). "no" under "attivo" hides the course.
+ */
 export async function getCourses(): Promise<Course[]> {
   const rows = await readSheet("corsi");
-  const courses = rows.flatMap((row, i) => {
+  const courses: Course[] = [];
+  let hidden = false;
+
+  for (const [i, row] of rows.entries()) {
     const name = localized(row, "nome");
-    if (!name || (row.attivo && !yes(row.attivo))) return [];
-    return [
-      {
-        id: i,
-        name,
-        description: localized(row, "descrizione"),
-        instructor: row.istruttore || null,
-        instructorRole: localized(row, "ruolo"),
-        imageUrl: url(row.foto),
-        schedule: localized(row, "orari"),
-        priceLabel: localized(row, "prezzo"),
-      },
-    ];
-  });
-  // Google Photos links become their image (cards are at most ~400px wide, so 800 for sharp screens)
-  return Promise.all(courses.map(async (course) => ({ ...course, imageUrl: await photo(course.imageUrl, 800) })));
+    if (name) {
+      hidden = Boolean(row.attivo) && !yes(row.attivo);
+      if (!hidden) courses.push({ id: i, name, ages: localized(row, "eta"), imageUrl: url(row.foto), options: [] });
+    }
+    const course = courses.at(-1);
+    if (hidden || !course) continue;
+    const lessons = Number.parseInt(row.lezioni ?? "", 10);
+    const option = { duration: row.durata || null, priceCents: cents(row.prezzo), lessons: Number.isFinite(lessons) ? lessons : null };
+    if (option.duration || option.priceCents !== null || option.lessons !== null) course.options.push(option);
+  }
+  // Google Photos links become their image (a course is at most ~450px wide, so 900 for sharp screens)
+  return Promise.all(courses.map(async (course) => ({ ...course, imageUrl: await photo(course.imageUrl, 900) })));
 }
 
 /**

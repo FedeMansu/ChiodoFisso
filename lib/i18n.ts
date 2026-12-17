@@ -37,6 +37,15 @@ export const intlLocale: Record<Locale, string> = {
   en: "en-GB",
 };
 
+/** A price in euro from cents, without decimals when it is a whole number: "35 €", "€7.50". */
+export function formatPrice(cents: number, lang: Locale) {
+  return new Intl.NumberFormat(intlLocale[lang], {
+    style: "currency",
+    currency: "EUR",
+    maximumFractionDigits: cents % 100 === 0 ? 0 : 2,
+  }).format(cents / 100);
+}
+
 /**
  * Picks the best supported locale from an Accept-Language header,
  * e.g. "de-CH,de;q=0.9,en;q=0.8" -> "de".
