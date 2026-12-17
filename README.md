@@ -8,7 +8,7 @@ The whole page is a bouldering wall, designed for phones first, modelled on the 
 
 The page has:
 
-- **Hero**: split by a diagonal seam ([WallPanels.tsx](components/wall/WallPanels.tsx)): the logo high on the left on OSB, then what the gym is on a light panel ("Il Chiodo è:", a short intro with a few parts in orange), and the goat's two orange start holds at the bottom right, with green LEDs that come on at load ([Hero.tsx](components/sections/Hero.tsx)).
+- **Hero**: split by a diagonal seam ([WallPanels.tsx](components/wall/WallPanels.tsx)): the logo high on the left on OSB, then what the gym is on a light panel ("Il Chiodo è:", a short intro with a few parts in orange), and the goat's two orange start holds at the bottom right ([Hero.tsx](components/sections/Hero.tsx)).
 - **The gym in numbers** (Moonboard, boulders, …)
 - **Opening hours** and, on the same sign, the **prices** ("Come accedere", with its own `#plans` anchor for the menu): one card per ticket, reduced prices as a price list, shoe rental as an add-on, and, in the highlighted card (the yearly membership), a button to subscribe online on the club's management system (Golee, `signupUrl` in `lib/site.ts`)
 - **Courses** (swipeable cards), **gallery** (one card per event, linking to its photos on Google Photos), **merch** (currently turned off) and **contacts**

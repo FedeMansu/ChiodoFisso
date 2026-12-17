@@ -89,7 +89,7 @@ function clip(polygon: Point[], inside: (p: Point) => number): Point[] {
  */
 function heroSeam(width: number, hero: Hero) {
   const { left, top, right, bottom } = hero.logo;
-  const k = width >= SIDE_BY_SIDE ? Math.min(3.5, Math.max(0.9, (hero.bottom - hero.top) / (width * 0.2))) : 0.12;
+  const k = width >= SIDE_BY_SIDE ? Math.min(3.5, Math.max(0.9, (hero.bottom - hero.top) / (width * 0.2))) : width < 640 ? 0.07 : 0.12;
   const points: Point[] = width >= SIDE_BY_SIDE ? LOGO_EDGE.map(([x, y]) => [left + x * (right - left), top + y * (bottom - top)]) : [[right, bottom]];
   return { k, c: Math.max(...points.map(([x, y]) => y + HERO_GAP + k * (x + HERO_GAP))) };
 }

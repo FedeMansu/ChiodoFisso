@@ -18,6 +18,8 @@
   --osb-fine-v: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7 0.3' numOctaves='1' seed='2' stitchTiles='stitch'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='discrete' tableValues='0 0 0.4 0 0.9 0 0.2'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.22 0 0 0 0 0.1 0.25 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
   /* T-nut holes, in a staggered grid like a real wall (96px apart, 48px offset: see body and .osb-panel) */
   --tnut: radial-gradient(circle, rgb(22 22 26 / 0.55) 2.1px, rgb(22 22 26 / 0.12) 3.2px, transparent 4px);
+  /* The signs' tape: white fibres streaked along it, over the orange */
+  --tape-fibres: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.06 0.5' numOctaves='2' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 5 0 0 0 -2.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
   /* Signs: white sheets taped to the wall */
   --panel-white: #fffefb;
   --speck-fine: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='1' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.43 0 0 0 0 0.41 7 0 0 0 -4.95'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
@@ -148,15 +150,16 @@ body {
       0 1px 2px rgb(22 22 26 / 0.12),
       0 10px 24px -6px rgb(22 22 26 / 0.28);
   }
-  /* Tape: orange (--sign-tape, set by Sign; plain cloth tape without one),
-     a little see-through, woven, with torn ends */
+  /* Tape: orange (--sign-tape, set by Sign; plain cloth tape without one), woven, with white
+     fibres streaked through it and white threads across it, a little see-through, with torn ends */
   .sign-tape {
     position: absolute;
     width: 4.25rem;
     height: 1.3rem;
     background:
-      repeating-linear-gradient(90deg, rgb(255 255 255 / 0.18) 0 1px, transparent 1px 3px),
-      repeating-linear-gradient(0deg, rgb(120 110 95 / 0.1) 0 1px, transparent 1px 3px),
+      var(--tape-fibres) 0 0 / 120px 60px,
+      repeating-linear-gradient(90deg, rgb(255 255 255 / 0.32) 0 1px, transparent 1px 3px, rgb(255 255 255 / 0.14) 3px 4px, transparent 4px 6px),
+      repeating-linear-gradient(0deg, rgb(255 255 255 / 0.16) 0 1px, transparent 1px 3px),
       color-mix(in srgb, var(--sign-tape, rgb(226 221 208)) 90%, transparent);
     box-shadow: 0 1px 2px rgb(22 22 26 / 0.18);
     clip-path: polygon(0 10%, 5% 0, 9% 8%, 91% 4%, 96% 0, 100% 12%, 97% 50%, 100% 88%, 94% 100%, 90% 93%, 7% 98%, 3% 100%, 0 86%, 3% 50%);
@@ -304,19 +307,6 @@ html:has(dialog[open]) {
 .rise-in {
   animation: rise-in 0.6s ease-out both;
   animation-delay: var(--delay, 0.3s);
-}
-/* Hero board: the problem's LEDs switch on one after another */
-.board-led {
-  transform: translate(-50%, -50%);
-  background: var(--led);
-  /* ink ring so the lights read on any panel */
-  box-shadow: 0 0 0 1.5px var(--ink), 0 0 8px 3px var(--led), 0 0 18px 5px color-mix(in srgb, var(--led) 50%, transparent);
-  animation: led-on 0.35s ease-out both;
-  animation-delay: var(--delay, 1s);
-}
-@keyframes led-on {
-  from { opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
-  to { opacity: 1; transform: translate(-50%, -50%); }
 }
 
 @keyframes logo-in {
