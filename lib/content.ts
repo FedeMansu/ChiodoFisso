@@ -1,17 +1,19 @@
 import "server-only";
 import { photo } from "@/lib/photos";
-import { cents, isoDate, localized, readSheet, url, yes } from "@/lib/sheets";
-import type { Course, Event, Plan } from "@/types";
+import { cents, isoDate, localized, readSheet, type Row, url, yes } from "@/lib/sheets";
+import type { Course, CourseOption, Event, Plan } from "@/types";
 
 // Courses, prices and events come from the content spreadsheet on Google Sheets (see README).
 // The page is regenerated at most every 5 minutes (revalidate in app/[lang]/page.tsx), and
 // Google takes a few minutes to update a published tab: an edit shows within about 5–10 minutes.
 
 /**
- * The "corsi" tab, read top to bottom, one option of a course per row. A row with a name (nome)
- * starts a course, with who it is for (eta), a photo (foto) and its first option; the rows below it without a
- * name add more options. An option is the length of a lesson (durata, e.g. "2h"), the price a
- * month (prezzo) and the lessons a month (lezioni). "no" under "attivo" hides the course.
+ * The "corsi" tab, read top to bottom, one course per row: its name (nome), who it is for (eta),
+ * a photo (foto) and its options in numbered columns (durata1, prezzo1, lezioni1, then durata2,
+ * prezzo2, lezioni2, and so on). An option is the length of a lesson (durata, e.g. "2h"), the
+ * price a month (prezzo) and the lessons a month (lezioni). "no" under "attivo" hides the course.
+ * Unnumbered columns (durata, prezzo, lezioni) also work, and a row without a name adds its
+ * options to the course above.
  */
 export async function getCourses(): Promise<Course[]> {
   const rows = await readSheet("corsi");
@@ -26,12 +28,30 @@ export async function getCourses(): Promise<Course[]> {
     }
     const course = courses.at(-1);
     if (hidden || !course) continue;
-    const lessons = Number.parseInt(row.lezioni ?? "", 10);
-    const option = { duration: row.durata || null, priceCents: cents(row.prezzo), lessons: Number.isFinite(lessons) ? lessons : null };
-    if (option.duration || option.priceCents !== null || option.lessons !== null) course.options.push(option);
+    course.options.push(...courseOptions(row));
   }
   // Google Photos links become their image (a course is at most ~450px wide, so 900 for sharp screens)
   return Promise.all(courses.map(async (course) => ({ ...course, imageUrl: await photo(course.imageUrl, 900) })));
+}
+
+/** The options in one row of "corsi": the unnumbered columns first, then 1, 2, 3… in order. */
+function courseOptions(row: Row): CourseOption[] {
+  const numbers = new Set<number>();
+  for (const key of Object.keys(row)) {
+    const match = /^(?:durata|prezzo|lezioni)(\d+)$/.exec(key);
+    if (match) numbers.add(Number(match[1]));
+  }
+  const suffixes = ["", ...[...numbers].sort((a, b) => a - b).map(String)];
+
+  return suffixes.flatMap((n) => {
+    const lessons = Number.parseInt(row[`lezioni${n}`] ?? "", 10);
+    const option = {
+      duration: row[`durata${n}`] || null,
+      priceCents: cents(row[`prezzo${n}`]),
+      lessons: Number.isFinite(lessons) ? lessons : null,
+    };
+    return option.duration || option.priceCents !== null || option.lessons !== null ? [option] : [];
+  });
 }
 
 /**

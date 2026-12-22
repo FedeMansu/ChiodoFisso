@@ -11,6 +11,6 @@ import "server-only";
 export const sheetLinks = {
   corsi:
     "https://docs.google.com/spreadsheets/d/e/2PACX-1vTdrG3AX82cc1errKR4HdS1z77ISNPdBHHZD1g5_z5Ie-wtysJQ6F3Tld1Q_pHN-IFcU-pBCjkL17hv/pub?output=csv",
-  prezzi: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSCuMpxrttL0DV8rMSI31O6P5aq2otspv0_sAP1W-oWX8X_lR0VnrydKY_pd3nawJpka-tk2_ziqvLC/pub?gid=455842323&single=true&output=csv",
-  eventi: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTA3siAVNa0PYNFpS2DYCqa6qEkiDofwyHrkn20HtLA5w9FttPbVipewvxiGZ-vy-RfLVLM1twpmvE-/pub?gid=1357096295&single=true&output=csv",
+  prezzi: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRTEU3k9ykz-KKlDOxXO_7u_3Y_5UAXplzv2sTl03dSMMnQEMlTigR6MuGqH5gnmWpsvfwqoNCkf3hq/pub?gid=905609407&single=true&output=csv",
+  eventi: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRokJWPRWJIXQGpJI7_Ut9FM1_y1o_FfbGVuL7K6ua_qcc2DnKamFOKn0FgAQZqQw8xh2mgYFF2K7f2/pub?gid=0&single=true&output=csv",
 };
